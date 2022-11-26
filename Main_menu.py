@@ -29,22 +29,24 @@ class Recognition_application(tk.Tk):
 class Main_menu(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        # label = tk.Label(self, text="Main Menu")
-        # label.pack(padx=10, pady=10)
+        label = tk.Label(self, text="Main Menu")
+        label.pack(padx=10, pady=10)
 
-        switch_window_button = tk.Button(self, text="Go to the Settings Page", command=lambda: controller.show_frame(SettingsPage))
-        switch_window_button.pack(side="bottom", fill=tk.X)
+        # switch_window_button = tk.Button(self, text="Go to the Settings Page", command=lambda: controller.show_frame(SettingsPage))
+        # switch_window_button.pack(side="bottom", fill=tk.X)
 
-        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
-        # start_btn_lbl = tk.Label(self, image=start_btn_img)
-        # start_btn_lbl.pack(side='bottom', fill=tk.X)
+        bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        bg_img_lbl = tk.Label(self, image=bg_img)
+        bg_img_lbl.image = bg_img
+        bg_img_lbl.pack()
 
+        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start.png')
         label1 = tk.Label()
         label1.image = start_btn_img
         label1.pack()
-        label1.bind('<Button-1>', lambda: controller.show_frame(Main_application_window))
+        label1.bind('<Button-1>')
         start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
-        start_btn.pack(side='bottom', fill=tk.X)
+        start_btn.place(x=100, y=10)
 
 class Title(tk.Frame):
     def __init__(self, parent, controller):
@@ -61,6 +63,10 @@ class Buttons(tk.Frame):
         tk.Frame.__init__(self, parent)
         self.Buttons = tk.Label(self, text="Buttons")
         self.Buttons.place(x=15, y=10)
+
+        start_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start.png')
+        start_btn = tk.Button(self, image=start_img, command=lambda: controller.show_frame(Main_application_window))
+        start_btn.pack(side='bottom', fill=tk.X)
 
 class SettingsPage(tk.Frame):
     def __init__(self, parent, controller):
