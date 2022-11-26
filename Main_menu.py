@@ -5,7 +5,6 @@ from tkinter import ttk
 class Recognition_application(tk.Tk):
     def __init__(self, *args, **kwargs):
         tk.Tk.__init__(self, *args, **kwargs)
-        self.wm_title("Car make and model recognition")
 
         container = tk.Frame(self, height=1200, width=800)
         container.pack(side="top", fill="both", expand=True)
@@ -83,5 +82,9 @@ def create_UI():
 
 
 if __name__ == "__main__":
+    window = tk.Tk()
+    window.title('Car make and model recognition')
+    window.geometry('1200x800')
+    
     testObj = Recognition_application()
     testObj.mainloop()
