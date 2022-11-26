@@ -46,13 +46,13 @@ class Main_menu(tk.Frame):
         # img = image.resize((1600, 800))
         # start_btn_img = ImageTk.PhotoImage(img)
 
-        # start_btn_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/5. Start.png')
-        # label1 = tk.Label()
-        # label1.image = start_btn_img
-        # label1.pack()
-        # label1.bind('<Button-1>', lambda: controller.show_frame(Main_application_window))
-        # start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
-        # start_btn.pack(side='bottom', fill=tk.X)
+        start_btn_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/5. Start.png')
+        label1 = tk.Label()
+        label1.image = start_btn_img
+        label1.pack()
+        label1.bind('<Button-1>', lambda: controller.show_frame(Main_application_window))
+        start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
+        start_btn.pack(side='bottom', fill=tk.X)
         #
         # title_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/4. Title.png')
         # title_label = tk.Label()
