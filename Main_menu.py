@@ -13,11 +13,11 @@ class Recognition_application(tk.Tk):
         container.grid_columnconfigure(0, weight=1)
 
         self.frames = {}
-        for F in (Main_menu, SettingsPage, Main_application_window):
-            frame = F(container, self)
+        for F in (Main_menu, Title, Buttons, SettingsPage, Main_application_window):
+            self.frame = F(parent=container, controller=self)
 
-            self.frames[F] = frame
-            frame.grid(row=0, column=0, sticky="nsew")
+            self.frames[F] = self.frame
+            self.frame.grid(row=0, column=0, sticky="nsew")
 
         self.show_frame(Main_menu)
 
@@ -35,7 +35,7 @@ class Main_menu(tk.Frame):
         switch_window_button = tk.Button(self, text="Go to the Settings Page", command=lambda: controller.show_frame(SettingsPage))
         switch_window_button.pack(side="bottom", fill=tk.X)
 
-        start_btn_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         label1 = tk.Label()
         label1.image = start_btn_img
         label1.pack()
@@ -44,14 +44,14 @@ class Main_menu(tk.Frame):
         start_btn.pack(side='bottom', fill=tk.X)
 
 class Title(tk.Frame):
-    def __init__(self) -> None:
-        super().__init__((200, 300), (1100, 25), "blue")
+    def __init__(self, parent, controller):
+        tk.Frame.__init__(self, parent)
         self.Title = tk.Label(self, text="Title")
         self.Title.place(x=15, y=10)
 
 class Buttons(tk.Frame):
-    def __init__(self) -> None:
-        super().__init__((200, 300), (1100, 25), "blue")
+    def __init__(self, parent, controller):
+        tk.Frame.__init__(self, parent)
         self.Buttons = tk.Label(self, text="Buttons")
         self.Buttons.place(x=15, y=10)
 
@@ -61,7 +61,8 @@ class SettingsPage(tk.Frame):
         label = tk.Label(self, text="Settings Page")
         label.pack(padx=10, pady=10)
 
-        switch_window_button = tk.Button(self, text="Go to the Main application window screen",command=lambda: controller.show_frame(Main_application_window))
+        switch_window_button = tk.Button(self, text="Go to the Main application window screen",
+                                         command=lambda: controller.show_frame(Main_application_window))
         switch_window_button.pack(side="bottom", fill=tk.X)
 
 
@@ -70,21 +71,18 @@ class Main_application_window(tk.Frame):
         tk.Frame.__init__(self, parent)
         label = tk.Label(self, text="Main Application Window!")
         label.pack(padx=10, pady=10)
-        switch_window_button = ttk.Button(self, text="Return to menu", command=lambda: controller.show_frame(Main_menu))
+        switch_window_button = ttk.Button(self, text="Return to menu",
+                                          command=lambda: controller.show_frame(Main_menu))
         switch_window_button.pack(side="bottom", fill=tk.X)
-
-
-def create_UI():
-    title = Title()
-    buttons = Buttons()
-    global UI_elements
-    UI_elements = [title, buttons]
 
 
 if __name__ == "__main__":
     window = tk.Tk()
     window.title('Car make and model recognition')
     window.geometry('1200x800')
-    
+
+    window_frame = tk.Frame(window, width=1600, height=800)
+    window_frame.place(x=0, y=0)
+
     testObj = Recognition_application()
-    testObj.mainloop()
+    window.mainloop()
