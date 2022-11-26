@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
-# from PIL import Image, ImageTk
+from PIL import Image, ImageTk
 
 class Recognition_application(tk.Tk):
     def __init__(self, *args, **kwargs):
@@ -40,13 +40,22 @@ class Main_menu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
 
-        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start.png')
-        label1 = tk.Label()
-        label1.image = start_btn_img
-        label1.pack()
-        label1.bind('<Button-1>')
-        start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
-        start_btn.place(x=100, y=10)
+        canvas = tk.Canvas(self, bg='black', width=700, height=400)
+        canvas.pack()
+        background = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/5. Start.png')
+        canvas.create_image(30,30,image=background)
+
+        # start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start.png')
+        # label1 = tk.Label()
+        # label1.image = start_btn_img
+        # label1.pack()
+        # start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
+        # start_btn.place(x=300, y=0)
+
+        # canvas = tk.Canvas(self, bg="white", width=30, height=30)
+        # canvas.pack()
+        # background = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/5. Start.png')
+        # canvas.create_image(30, 30, image=background)
 
 class Title(tk.Frame):
     def __init__(self, parent, controller):
