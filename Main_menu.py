@@ -29,13 +29,16 @@ class Recognition_application(tk.Tk):
 class Main_menu(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        label = tk.Label(self, text="Main Menu")
-        label.pack(padx=10, pady=10)
+        # label = tk.Label(self, text="Main Menu")
+        # label.pack(padx=10, pady=10)
 
         switch_window_button = tk.Button(self, text="Go to the Settings Page", command=lambda: controller.show_frame(SettingsPage))
         switch_window_button.pack(side="bottom", fill=tk.X)
 
         start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        # start_btn_lbl = tk.Label(self, image=start_btn_img)
+        # start_btn_lbl.pack(side='bottom', fill=tk.X)
+
         label1 = tk.Label()
         label1.image = start_btn_img
         label1.pack()
@@ -48,6 +51,10 @@ class Title(tk.Frame):
         tk.Frame.__init__(self, parent)
         self.Title = tk.Label(self, text="Title")
         self.Title.place(x=15, y=10)
+
+        TitleImage = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title.png')
+        TitleLabel = tk.Label(image=TitleImage)
+        TitleLabel.pack()
 
 class Buttons(tk.Frame):
     def __init__(self, parent, controller):
@@ -77,6 +84,5 @@ class Main_application_window(tk.Frame):
 
 
 if __name__ == "__main__":
-
     testObj = Recognition_application()
     testObj.mainloop()
