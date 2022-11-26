@@ -47,14 +47,14 @@ class Main_menu(tk.Frame):
 class Title(tk.Frame):
     def __init__(self) -> None:
         super().__init__((200, 300), (1100, 25), "blue")
-        self.Jetpack = tk.Label(tk.Frame, text="Title")
-        self.Jetpack.place(x=15, y=10)
+        self.Title = tk.Label(self, text="Title")
+        self.Title.place(x=15, y=10)
 
 class Buttons(tk.Frame):
     def __init__(self) -> None:
         super().__init__((200, 300), (1100, 25), "blue")
-        self.Solarshield = tk.Label(tk.Frame, text="Buttons")
-        self.Solarshield.place(x=15, y=10)
+        self.Buttons = tk.Label(self, text="Buttons")
+        self.Buttons.place(x=15, y=10)
 
 class SettingsPage(tk.Frame):
     def __init__(self, parent, controller):
