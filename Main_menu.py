@@ -77,12 +77,6 @@ class Main_application_window(tk.Frame):
 
 
 if __name__ == "__main__":
-    window = tk.Tk()
-    window.title('Car make and model recognition')
-    window.geometry('1200x800')
-
-    window_frame = tk.Frame(window, width=1600, height=800)
-    window_frame.place(x=0, y=0)
 
     testObj = Recognition_application()
-    window.mainloop()
+    testObj.mainloop()
