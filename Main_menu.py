@@ -32,25 +32,25 @@ class Main_menu(tk.Frame):
         label = tk.Label(self, text="Main Menu")
         label.pack(padx=10, pady=10)
 
-        canvas = tk.Canvas(self, bg='purple', width=700, height=400)
-        canvas.pack()
-        background = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/5. Start.png')
-        canvas.create_image(700, 400, image=background)
+        #canvas = tk.Canvas(self, bg='purple', width=700, height=400)
+        #canvas.pack()
+        #background = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/5. Start.png')
+        #canvas.create_image(700, 400, image=background)
 
-        # switch_window_button = tk.Button(self, text="Go to the Settings Page", command=lambda: controller.show_frame(SettingsPage))
-        # switch_window_button.pack(side="bottom", fill=tk.X)
+        switch_window_button = tk.Button(self, text="Go to the Settings Page", command=lambda: controller.show_frame(SettingsPage))
+        switch_window_button.pack(side="bottom", fill=tk.X)
 
-        # bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
-        # bg_img_lbl = tk.Label(self, image=bg_img)
-        # bg_img_lbl.image = bg_img
-        # bg_img_lbl.pack()
+        bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        bg_img_lbl = tk.Label(self, image=bg_img)
+        bg_img_lbl.image = bg_img
+        bg_img_lbl.pack()
 
-        # start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start.png')
-        # label1 = tk.Label()
-        # label1.image = start_btn_img
-        # label1.pack()
-        # start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
-        # start_btn.place(x=300, y=0)
+        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start.png')
+        label1 = tk.Label()
+        label1.image = start_btn_img
+        label1.pack()
+        start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
+        start_btn.place(x=300, y=0)
 
 class Title(tk.Frame):
     def __init__(self, parent, controller):
