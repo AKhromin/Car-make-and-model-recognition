@@ -45,7 +45,7 @@ class Main_menu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
 
-        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start.png')
+        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/Untitled (400 × 135px).png')
         label1 = tk.Label()
         label1.image = start_btn_img
         label1.pack()
