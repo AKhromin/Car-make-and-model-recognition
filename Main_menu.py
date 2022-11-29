@@ -68,7 +68,7 @@ class Main_menu(tk.Frame):
 
 
 class Title(tk.Frame):
-    def __init__(self, parent):
+    def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
         self.Title = tk.Label(self, text="Title")
         self.Title.place(x=15, y=10)
