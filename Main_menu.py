@@ -32,11 +32,6 @@ class Main_menu(tk.Frame):
         label = tk.Label(self, text="Main Menu")
         label.pack(padx=10, pady=10)
 
-        #canvas = tk.Canvas(self, bg='purple', width=700, height=400)
-        #canvas.pack()
-        #background = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/5. Start.png')
-        #canvas.create_image(700, 400, image=background)
-
         switch_window_button = tk.Button(self, text="Go to the Settings Page", command=lambda: controller.show_frame(SettingsPage))
         switch_window_button.pack(side="bottom", fill=tk.X)
 
@@ -83,9 +78,9 @@ class Buttons(tk.Frame):
         self.Buttons = tk.Label(self, text="Buttons")
         self.Buttons.place(x=15, y=10)
 
-        start_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-        start_btn = tk.Button(self, image=start_img, command=lambda: controller.show_frame(Main_application_window))
-        start_btn.pack(side='bottom', fill=tk.X)
+        # start_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
+        # start_btn = tk.Button(self, image=start_img, command=lambda: controller.show_frame(Main_application_window))
+        # start_btn.pack(side='bottom', fill=tk.X)
 
 class SettingsPage(tk.Frame):
     def __init__(self, parent, controller):
