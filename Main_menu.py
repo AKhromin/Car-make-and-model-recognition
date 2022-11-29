@@ -45,12 +45,23 @@ class Main_menu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
-        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png')
+        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
         label1 = tk.Label()
         label1.image = start_btn_img
         label1.pack()
         start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
         start_btn.place(x=750, y=50)
+
+        processed_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png')
+        label2 = tk.Label()
+        label2.image = processed_btn_img
+        label2.pack()
+        processed_btn = tk.Button(self, image=processed_btn_img, command=lambda: print('processed images button click'))
+        processed_btn.place(x=750, y=250)
+
+        settings_btn_image = tk.PhotoImage(master)
+
+
 
 class Title(tk.Frame):
     def __init__(self, parent, controller):
