@@ -46,21 +46,25 @@ class Main_menu(tk.Frame):
         bg_img_lbl.place(x=0, y=0)
 
         start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-        label1 = tk.Label()
-        label1.image = start_btn_img
-        label1.pack()
+        start_lbl = tk.Label()
+        start_lbl.image = start_btn_img
+        start_lbl.pack()
         start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
         start_btn.place(x=750, y=50)
 
         processed_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png')
-        label2 = tk.Label()
-        label2.image = processed_btn_img
-        label2.pack()
+        processed_img_lbl = tk.Label()
+        processed_img_lbl.image = processed_btn_img
+        processed_img_lbl.pack()
         processed_btn = tk.Button(self, image=processed_btn_img, command=lambda: print('processed images button click'))
         processed_btn.place(x=750, y=250)
 
-        settings_btn_image = tk.PhotoImage(master)
-
+        settings_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png')
+        settings_img_lbl = tk.Label()
+        settings_img_lbl.image = settings_btn_image
+        settings_img_lbl.pack()
+        settings_img_btn = tk.Button(self, image=settings_btn_image, command=lambda: controller.show_frame(SettingsPage))
+        settings_img_btn.place(x=750, y=450)
 
 
 class Title(tk.Frame):
