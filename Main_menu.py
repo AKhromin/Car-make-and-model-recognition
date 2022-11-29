@@ -78,9 +78,9 @@ class Buttons(tk.Frame):
         self.Buttons = tk.Label(self, text="Buttons")
         self.Buttons.place(x=15, y=10)
 
-        # start_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-        # start_btn = tk.Button(self, image=start_img, command=lambda: controller.show_frame(Main_application_window))
-        # start_btn.pack(side='bottom', fill=tk.X)
+        start_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
+        start_btn = tk.Button(self, image=start_img, command=lambda: controller.show_frame(Main_application_window))
+        start_btn.pack(side='bottom', fill=tk.X)
 
 class SettingsPage(tk.Frame):
     def __init__(self, parent, controller):
