@@ -13,7 +13,7 @@ class Recognition_application(tk.Tk):
         container.grid_columnconfigure(0, weight=1)
 
         self.frames = {}
-        for F in (Main_menu, Main_application_window, SettingsPage): #Title, Buttons):
+        for F in (Main_menu, Main_application_window, SettingsPage):
             self.frame = F(parent=container, controller=self)
 
             self.frames[F] = self.frame
@@ -61,32 +61,12 @@ class Main_menu(tk.Frame):
         settings_img_btn = tk.Button(self, image=settings_btn_image, command=lambda: controller.show_frame(SettingsPage))
         settings_img_btn.place(x=750, y=450)
 
-        title_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title 1.png')
-        title_image_lbl = tk.Label(self)
-        title_image_lbl.image = title_image
-        title_image_lbl.place(x=10, y=10)
+        title_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (400x135px).png')
+        title_image_lbl = tk.Label(self, image=title_image)
+        title_image_lbl.pack()
+        title_image_lbl.place(x=50, y=50)
 
 
-# class Title(tk.Frame):
-#     def __init__(self, parent, controller):
-#         tk.Frame.__init__(self, parent)
-#         self.Title = tk.Label(self, text="Title")
-#         self.Title.place(x=15, y=10)
-#
-#         TitleImage = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title.png')
-#         TitleLabel = tk.Label(image=TitleImage)
-#         TitleLabel.pack()
-#
-# class Buttons(tk.Frame):
-#     def __init__(self, parent, controller):
-#         tk.Frame.__init__(self, parent)
-#         self.Buttons = tk.Label(self, text="Buttons")
-#         self.Buttons.place(x=15, y=10)
-#
-#         start_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-#         start_btn = tk.Button(self, image=start_img, command=lambda: controller.show_frame(Main_application_window))
-#         start_btn.pack(side='bottom', fill=tk.X)
-#
 class SettingsPage(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
@@ -96,8 +76,8 @@ class SettingsPage(tk.Frame):
         switch_window_button = tk.Button(self, text="Go to the Main application window screen",
                                          command=lambda: controller.show_frame(Main_application_window))
         switch_window_button.pack(side="bottom", fill=tk.X)
-#
-#
+
+
 class Main_application_window(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
