@@ -90,4 +90,6 @@ class Main_application_window(tk.Frame):
 
 if __name__ == "__main__":
     testObj = Recognition_application()
+    testObj.geometry('1200x800')
+    # testObj.attributes('-fullscreen', True)
     testObj.mainloop()
