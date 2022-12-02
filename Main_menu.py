@@ -89,7 +89,7 @@ class Main_application_window(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
-        back_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/BACK(135 × 50px).png')
+        back_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/13. Back (135 × 50px).png')
         back_img_lbl = tk.Label()
         back_img_lbl.image = back_btn_image
         back_img_lbl.pack()
