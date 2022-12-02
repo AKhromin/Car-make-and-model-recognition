@@ -93,8 +93,7 @@ class Main_application_window(tk.Frame):
         back_img_lbl = tk.Label()
         back_img_lbl.image = back_btn_image
         back_img_lbl.pack()
-        back_img_btn = tk.Button(self, image=back_btn_image,
-                                     command=lambda: controller.show_frame(Main_menu))
+        back_img_btn = tk.Button(self, image=back_btn_image, command=lambda: controller.show_frame(Main_menu))
         back_img_btn.place(x=750, y=370)
 
         # switch_window_button = tk.Button(self, text="Return to menu",
