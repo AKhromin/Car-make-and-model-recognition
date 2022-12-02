@@ -67,7 +67,7 @@ class Main_menu(tk.Frame):
         exit_btn = tk.Button(self, image=exit_btn_image, command=lambda: sys.exit())
         exit_btn.place(x=750, y=540)
 
-        title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/Untitled (600 × 200px).png')
+        title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
         title_img_lbl = tk.Label(self, image=title_img)
         title_img_lbl.image = title_img
         title_img_lbl.place(x=50, y=30)
