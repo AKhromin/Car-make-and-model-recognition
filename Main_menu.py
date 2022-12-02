@@ -105,7 +105,7 @@ class Main_application_window(tk.Frame):
         back_img_btn.place(x=30, y=30)
 
         title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 50px).png')
-        title_img_lbl = tk.Label(self, image=title_img)
+        title_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=title_img)
         title_img_lbl.image = title_img
         title_img_lbl.place(x=200, y=32)
 
