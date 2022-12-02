@@ -75,9 +75,9 @@ class SettingsPage(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
 
-        # switch_window_button = tk.Button(self, text="Go to the Main application window screen",
-        #                                  command=lambda: controller.show_frame(Main_application_window))
-        # switch_window_button.pack(side="bottom", fill=tk.X)
+        switch_window_button = tk.Button(self, text="Go to the Main application window screen",
+                                         command=lambda: controller.show_frame(Main_application_window))
+        switch_window_button.pack(side="bottom", fill=tk.X)
 
 
 class Main_application_window(tk.Frame):
@@ -95,10 +95,6 @@ class Main_application_window(tk.Frame):
         back_img_lbl.pack()
         back_img_btn = tk.Button(self, image=back_btn_image, command=lambda: controller.show_frame(Main_menu))
         back_img_btn.place(x=30, y=30)
-
-        # switch_window_button = tk.Button(self, text="Return to menu",
-        #                                   command=lambda: controller.show_frame(Main_menu))
-        # switch_window_button.pack(side="bottom", fill=tk.X)
 
 
 if __name__ == "__main__":
