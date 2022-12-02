@@ -6,7 +6,6 @@ from PIL import Image, ImageTk
 class Recognition_application(tk.Tk):
     def __init__(self, *args, **kwargs):
         tk.Tk.__init__(self, *args, **kwargs)
-
         container = tk.Frame(self, height=1200, width=800)
         container.pack(side="top", fill="both", expand=True)
 
@@ -69,10 +68,10 @@ class Main_menu(tk.Frame):
         exit_btn = tk.Button(self, image=exit_btn_image, command=lambda: sys.exit())
         exit_btn.place(x=750, y=540)
 
-        title_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (400x135px).png')
-        title_image_lbl = tk.Label(self, image=title_image)
-        title_image_lbl.pack()
-        title_image_lbl.place(x=50, y=50)
+        title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (400x135px).png')
+        title_img_lbl = tk.Label(self, image=title_img)
+        title_img_lbl.image = title_img
+        title_img_lbl.place(x=50, y=30)
 
 
 class SettingsPage(tk.Frame):
@@ -91,7 +90,13 @@ class Main_application_window(tk.Frame):
         tk.Frame.__init__(self, parent)
         label = tk.Label(self, text="Main Application Window!")
         label.pack(padx=10, pady=10)
-        switch_window_button = ttk.Button(self, text="Return to menu",
+
+        bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        bg_img_lbl = tk.Label(self, image=bg_img)
+        bg_img_lbl.image = bg_img
+        bg_img_lbl.place(x=0, y=0)
+
+        switch_window_button = tk.Button(self, text="Return to menu",
                                           command=lambda: controller.show_frame(Main_menu))
         switch_window_button.pack(side="bottom", fill=tk.X)
 
