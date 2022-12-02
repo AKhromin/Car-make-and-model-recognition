@@ -1,3 +1,4 @@
+import sys
 import tkinter as tk
 from tkinter import ttk
 from PIL import Image, ImageTk
@@ -45,21 +46,28 @@ class Main_menu(tk.Frame):
         start_lbl.image = start_btn_img
         start_lbl.pack()
         start_btn = tk.Button(self, image=start_btn_img, command=lambda: controller.show_frame(Main_application_window))
-        start_btn.place(x=750, y=50)
+        start_btn.place(x=750, y=30)
 
         processed_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png')
         processed_img_lbl = tk.Label()
         processed_img_lbl.image = processed_btn_img
         processed_img_lbl.pack()
         processed_btn = tk.Button(self, image=processed_btn_img, command=lambda: print('processed images button click'))
-        processed_btn.place(x=750, y=250)
+        processed_btn.place(x=750, y=200)
 
         settings_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png')
         settings_img_lbl = tk.Label()
         settings_img_lbl.image = settings_btn_image
         settings_img_lbl.pack()
         settings_img_btn = tk.Button(self, image=settings_btn_image, command=lambda: controller.show_frame(SettingsPage))
-        settings_img_btn.place(x=750, y=450)
+        settings_img_btn.place(x=750, y=370)
+
+        exit_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png')
+        exit_btn_image_lbl = tk.Label()
+        exit_btn_image_lbl.image = exit_btn_image
+        exit_btn_image_lbl.pack()
+        exit_btn = tk.Button(self, image=exit_btn_image, command=lambda: sys.exit())
+        exit_btn.place(x=750, y=540)
 
         title_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (400x135px).png')
         title_image_lbl = tk.Label(self, image=title_image)
