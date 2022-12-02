@@ -38,39 +38,39 @@ class Main_menu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
-        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-        start_lbl = tk.Label()
-        start_lbl.image = start_btn_img
-        start_lbl.pack()
-        start_btn = tk.Button(self, image=start_btn_img, command=lambda: show_main_application_window())
-        start_btn.place(x=750, y=30)
+        # start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
+        # start_lbl = tk.Label()
+        # start_lbl.image = start_btn_img
+        # start_lbl.pack()
+        # start_btn = tk.Button(self, image=start_btn_img, command=lambda: show_main_application_window())
+        # start_btn.place(x=750, y=30)
 
-        processed_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png')
-        processed_img_lbl = tk.Label()
-        processed_img_lbl.image = processed_btn_img
-        processed_img_lbl.pack()
-        processed_btn = tk.Button(self, image=processed_btn_img, command=lambda: print('processed images button click'))
-        processed_btn.place(x=750, y=200)
+        # processed_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png')
+        # processed_img_lbl = tk.Label()
+        # processed_img_lbl.image = processed_btn_img
+        # processed_img_lbl.pack()
+        # processed_btn = tk.Button(self, image=processed_btn_img, command=lambda: print('processed images button click'))
+        # processed_btn.place(x=750, y=200)
 
-        settings_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png')
-        settings_img_lbl = tk.Label()
-        settings_img_lbl.image = settings_btn_image
-        settings_img_lbl.pack()
-        settings_img_btn = tk.Button(self, image=settings_btn_image, command=lambda: show_settings_window())
-        # controller.show_frame(SettingsPage))
-        settings_img_btn.place(x=750, y=370)
+        # settings_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png')
+        # settings_img_lbl = tk.Label()
+        # settings_img_lbl.image = settings_btn_image
+        # settings_img_lbl.pack()
+        # settings_img_btn = tk.Button(self, image=settings_btn_image, command=lambda: show_settings_window())
+        # # controller.show_frame(SettingsPage))
+        # settings_img_btn.place(x=750, y=370)
 
-        exit_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png')
-        exit_btn_image_lbl = tk.Label()
-        exit_btn_image_lbl.image = exit_btn_image
-        exit_btn_image_lbl.pack()
-        exit_btn = tk.Button(self, image=exit_btn_image, command=lambda: sys.exit())
-        exit_btn.place(x=750, y=540)
+        # exit_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png')
+        # exit_btn_image_lbl = tk.Label()
+        # exit_btn_image_lbl.image = exit_btn_image
+        # exit_btn_image_lbl.pack()
+        # exit_btn = tk.Button(self, image=exit_btn_image, command=lambda: sys.exit())
+        # exit_btn.place(x=750, y=540)
 
-        title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (400x135px).png')
-        title_img_lbl = tk.Label(self, image=title_img)
-        title_img_lbl.image = title_img
-        title_img_lbl.place(x=50, y=30)
+        # title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (400x135px).png')
+        # title_img_lbl = tk.Label(self, image=title_img)
+        # title_img_lbl.image = title_img
+        # title_img_lbl.place(x=50, y=30)
 
         def show_settings_window():
             controller.show_frame(SettingsPage)
@@ -97,12 +97,12 @@ class Main_application_window(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
-        back_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/13. Back (135 × 50px).png')
-        back_img_lbl = tk.Label()
-        back_img_lbl.image = back_btn_image
-        back_img_lbl.pack()
-        back_img_btn = tk.Button(self, image=back_btn_image, command=lambda: controller.show_frame(Main_menu))
-        back_img_btn.place(x=30, y=30)
+        # back_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/13. Back (135 × 50px).png')
+        # back_img_lbl = tk.Label()
+        # back_img_lbl.image = back_btn_image
+        # back_img_lbl.pack()
+        # back_img_btn = tk.Button(self, image=back_btn_image, command=lambda: controller.show_frame(Main_menu))
+        # back_img_btn.place(x=30, y=30)
 
         title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (1000 × 50px).png')
         title_img_lbl = tk.Label(self, image=title_img)
