@@ -100,6 +100,7 @@ class Main_application_window(tk.Frame):
 if __name__ == "__main__":
     testObj = Recognition_application()
     testObj.geometry('1200x800')
+    testObj.title('Car recognition application')
     #testObj.minsize(1200, 800)
     #testObj.maxsize(1200, 800)
     # testObj.attributes('-fullscreen', True)
