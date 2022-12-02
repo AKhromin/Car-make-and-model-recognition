@@ -32,9 +32,6 @@ class Main_menu(tk.Frame):
         label = tk.Label(self, text="Main Menu")
         label.pack(padx=10, pady=10)
 
-        switch_window_button = tk.Button(self, text="Go to the Settings Page", command=lambda: controller.show_frame(SettingsPage))
-        switch_window_button.pack(side="bottom", fill=tk.X)
-
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         bg_img_lbl = tk.Label(self, image=bg_img)
         bg_img_lbl.image = bg_img
@@ -77,32 +74,38 @@ class Main_menu(tk.Frame):
 class SettingsPage(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        label = tk.Label(self, text="Settings Page")
-        label.pack(padx=10, pady=10)
 
-        switch_window_button = tk.Button(self, text="Go to the Main application window screen",
-                                         command=lambda: controller.show_frame(Main_application_window))
-        switch_window_button.pack(side="bottom", fill=tk.X)
+        # switch_window_button = tk.Button(self, text="Go to the Main application window screen",
+        #                                  command=lambda: controller.show_frame(Main_application_window))
+        # switch_window_button.pack(side="bottom", fill=tk.X)
 
 
 class Main_application_window(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        label = tk.Label(self, text="Main Application Window!")
-        label.pack(padx=10, pady=10)
 
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         bg_img_lbl = tk.Label(self, image=bg_img)
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
-        switch_window_button = tk.Button(self, text="Return to menu",
-                                          command=lambda: controller.show_frame(Main_menu))
-        switch_window_button.pack(side="bottom", fill=tk.X)
+        back_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/13. Back.png')
+        back_img_lbl = tk.Label()
+        back_img_lbl.image = back_btn_image
+        back_img_lbl.pack()
+        back_img_btn = tk.Button(self, image=back_btn_image,
+                                     command=lambda: controller.show_frame(Main_menu))
+        back_img_btn.place(x=750, y=370)
+
+        # switch_window_button = tk.Button(self, text="Return to menu",
+        #                                   command=lambda: controller.show_frame(Main_menu))
+        # switch_window_button.pack(side="bottom", fill=tk.X)
 
 
 if __name__ == "__main__":
     testObj = Recognition_application()
     testObj.geometry('1200x800')
+    #testObj.minsize(1200, 800)
+    #testObj.maxsize(1200, 800)
     # testObj.attributes('-fullscreen', True)
     testObj.mainloop()
