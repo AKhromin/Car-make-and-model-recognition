@@ -143,6 +143,14 @@ class Main_application_window(tk.Frame):
         instructions_img_lbl.image = instructions_img
         instructions_img_lbl.place(x=80, y=625)
 
+        save_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/Save image button(100 × 40px).png')
+        save_btn_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=save_btn_img)
+        save_btn_img_lbl.image = save_btn_img
+        save_btn_img_lbl.pack()
+        save_btn = tk.Button(self, image=save_btn_img, borderwidth=0)
+        save_btn.place(x=850, y=520)
+
+
 
 if __name__ == "__main__":
     testObj = Recognition_application()
