@@ -128,6 +128,16 @@ class Main_application_window(tk.Frame):
         start_rec_btn = tk.Button(self, image=start_rec_btn_img, borderwidth=0)
         start_rec_btn.place(x=410, y=520)
 
+        output_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/5. Output (300 × 90px).png')
+        output_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=output_img)
+        output_img_lbl.image = output_img
+        output_img_lbl.place(x=850, y=100)
+
+        percentage_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/6. Percentage output (300 × 300px).png')
+        percentage_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=percentage_img)
+        percentage_img_lbl.image = percentage_img
+        percentage_img_lbl.place(x=850, y=200)
+
 
 if __name__ == "__main__":
     testObj = Recognition_application()
