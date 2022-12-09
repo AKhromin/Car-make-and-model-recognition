@@ -138,6 +138,11 @@ class Main_application_window(tk.Frame):
         percentage_img_lbl.image = percentage_img
         percentage_img_lbl.place(x=850, y=200)
 
+        instructions_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Instructions (640 x 100px).png')
+        instructions_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=instructions_img)
+        instructions_img_lbl.image = instructions_img
+        instructions_img_lbl.place(x=80, y=625)
+
 
 if __name__ == "__main__":
     testObj = Recognition_application()
