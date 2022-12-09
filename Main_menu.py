@@ -114,6 +114,13 @@ class Main_application_window(tk.Frame):
         uploaded_img_lbl.image = uploaded_img
         uploaded_img_lbl.place(x=75, y=90)
 
+        upload_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/7. Upload image(300 × 90px).png')
+        upload_btn_lbl = tk.Label()
+        upload_btn_lbl.image = upload_btn_img
+        upload_btn_lbl.pack()
+        upload_btn = tk.Button(self, image=upload_btn_img, borderwidth=0)
+        upload_btn.place(x=75, y=520)
+
 
 if __name__ == "__main__":
     testObj = Recognition_application()
