@@ -112,7 +112,7 @@ class Main_application_window(tk.Frame):
         uploaded_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/4. Uploaded image (640 × 420px).png')
         uploaded_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=uploaded_img)
         uploaded_img_lbl.image = uploaded_img
-        uploaded_img_lbl.place(x=90, y=130)
+        uploaded_img_lbl.place(x=75, y=90)
 
 
 if __name__ == "__main__":
