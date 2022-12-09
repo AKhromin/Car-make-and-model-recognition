@@ -1,7 +1,7 @@
 import sys
 import tkinter as tk
 from tkinter import ttk
-from PIL import Image, ImageTk
+# from PIL import Image, ImageTk
 
 
 class Recognition_application(tk.Tk):
@@ -108,6 +108,11 @@ class Main_application_window(tk.Frame):
         title_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=title_img)
         title_img_lbl.image = title_img
         title_img_lbl.place(x=200, y=32)
+
+        uploaded_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/4. Uploaded image (640 × 420px).png')
+        uploaded_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=uploaded_img)
+        uploaded_img_lbl.image = uploaded_img
+        uploaded_img_lbl.place(x=90, y=130)
 
 
 if __name__ == "__main__":
