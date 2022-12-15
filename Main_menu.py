@@ -150,6 +150,12 @@ class Main_application_window(tk.Frame):
         save_btn = tk.Button(self, image=save_btn_img, borderwidth=0)
         save_btn.place(x=849, y=520)
 
+        settings_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Settings (300 × 90px).png')
+        settings_img_lbl = tk.Label()
+        settings_img_lbl.image = settings_btn_image
+        settings_img_lbl.pack()
+        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=lambda: controller.show_frame(SettingsPage))
+        settings_img_btn.place(x=849, y=625)
 
 
 if __name__ == "__main__":
