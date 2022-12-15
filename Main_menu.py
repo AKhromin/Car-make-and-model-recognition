@@ -31,10 +31,15 @@ class Main_menu(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
 
-        def openSettingsWindow():
-            newWindow = tk.Toplevel(master=parent)
-            newWindow.title('Settings')
-            newWindow.geometry('1200x800')
+        def ShowSettingsWindow():
+            SettingsWindow = tk.Toplevel(master=parent)
+            SettingsWindow.title('Settings')
+            SettingsWindow.geometry('1200x800')
+
+            bg_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+            bg_img_lbl = tk.Label(SettingsWindow, image=bg_img)
+            bg_img_lbl.image = bg_img
+            bg_img_lbl.place(x=0, y=0)
 
 
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
@@ -60,7 +65,7 @@ class Main_menu(tk.Frame):
         settings_img_lbl = tk.Label()
         settings_img_lbl.image = settings_btn_image
         settings_img_lbl.pack()
-        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=openSettingsWindow)
+        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=ShowSettingsWindow)
         settings_img_btn.place(x=750, y=370)
 
         exit_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png')
@@ -74,20 +79,6 @@ class Main_menu(tk.Frame):
         title_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=title_img)
         title_img_lbl.image = title_img
         title_img_lbl.place(x=50, y=30)
-
-
-# class SettingsPage(tk.Frame):
-#     def __init__(self, parent, controller=None):
-#         tk.Frame.__init__(self, master=parent)
-#
-#         newWindow = tk.Toplevel(master=parent)
-#         newWindow.title('Settings')
-#         newWindow.geometry('1200x800')
-#
-#         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
-#         bg_img_lbl = tk.Label(self, image=bg_img)
-#         bg_img_lbl.image = bg_img
-#         bg_img_lbl.place(x=0, y=0)
 
 
 class Main_application_window(tk.Frame):
@@ -156,7 +147,8 @@ class Main_application_window(tk.Frame):
         settings_img_lbl = tk.Label()
         settings_img_lbl.image = settings_btn_image
         settings_img_lbl.pack()
-        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=lambda: controller.show_frame(SettingsPage))
+        # settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=Main_menu.ShowSettingsWindow)
+        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0)
         settings_img_btn.place(x=849, y=625)
 
 
