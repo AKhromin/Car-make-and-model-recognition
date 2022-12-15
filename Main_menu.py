@@ -31,6 +31,9 @@ class Main_menu(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
 
+        def open_settings():
+            top = tk.Toplevel()
+
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         bg_img_lbl = tk.Label(self, image=bg_img)
         bg_img_lbl.image = bg_img
@@ -40,7 +43,7 @@ class Main_menu(tk.Frame):
         start_lbl = tk.Label()
         start_lbl.image = start_btn_img
         start_lbl.pack()
-        start_btn = tk.Button(self, image=start_btn_img, borderwidth=0, command=lambda: show_main_application_window())
+        start_btn = tk.Button(self, image=start_btn_img, borderwidth=0, command=lambda: controller.show_frame(Main_application_window))
         start_btn.place(x=750, y=30)
 
         processed_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png')
@@ -54,7 +57,8 @@ class Main_menu(tk.Frame):
         settings_img_lbl = tk.Label()
         settings_img_lbl.image = settings_btn_image
         settings_img_lbl.pack()
-        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=lambda: show_settings_window())
+        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=lambda: open_settings)
+        # settings_img_btn.bind('<Button>', lambda e: SettingsPage(parent))
         # controller.show_frame(SettingsPage))
         settings_img_btn.place(x=750, y=370)
 
@@ -70,20 +74,16 @@ class Main_menu(tk.Frame):
         title_img_lbl.image = title_img
         title_img_lbl.place(x=50, y=30)
 
-        def show_settings_window():
-            controller.show_frame(SettingsPage)
-
-        def show_main_application_window():
-            controller.show_frame(Main_application_window)
 
 
 class SettingsPage(tk.Frame):
-    def __init__(self, parent, controller):
-        tk.Frame.__init__(self, parent)
+    def __init__(self, parent, controller=None):
+        tk.Frame.__init__(self, master=parent)
 
-        switch_window_button = tk.Button(self, text="Go to the Main application window screen",
-                                         command=lambda: controller.show_frame(Main_application_window))
-        switch_window_button.pack(side="bottom", fill=tk.X)
+        bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        bg_img_lbl = tk.Label(self, image=bg_img)
+        bg_img_lbl.image = bg_img
+        bg_img_lbl.place(x=0, y=0)
 
 
 class Main_application_window(tk.Frame):
