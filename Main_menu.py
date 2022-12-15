@@ -30,8 +30,6 @@ class Recognition_application(tk.Tk):
 class Main_menu(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        label = tk.Label(self, text="Main Menu")
-        label.pack(padx=10, pady=10)
 
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         bg_img_lbl = tk.Label(self, image=bg_img)
