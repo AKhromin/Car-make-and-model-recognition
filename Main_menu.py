@@ -85,6 +85,16 @@ class Main_application_window(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
 
+        def ShowSettingsWindow():
+            SettingsWindow = tk.Toplevel(master=parent)
+            SettingsWindow.title('Settings')
+            SettingsWindow.geometry('1200x800')
+
+            bg_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+            bg_img_lbl = tk.Label(SettingsWindow, image=bg_img)
+            bg_img_lbl.image = bg_img
+            bg_img_lbl.place(x=0, y=0)
+
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         bg_img_lbl = tk.Label(self, image=bg_img)
         bg_img_lbl.image = bg_img
@@ -147,8 +157,7 @@ class Main_application_window(tk.Frame):
         settings_img_lbl = tk.Label()
         settings_img_lbl.image = settings_btn_image
         settings_img_lbl.pack()
-        # settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=Main_menu.ShowSettingsWindow)
-        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0)
+        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=ShowSettingsWindow)
         settings_img_btn.place(x=849, y=625)
 
 
