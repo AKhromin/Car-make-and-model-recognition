@@ -136,19 +136,19 @@ class Main_application_window(tk.Frame):
         percentage_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/6. Percentage output (300 × 300px).png')
         percentage_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=percentage_img)
         percentage_img_lbl.image = percentage_img
-        percentage_img_lbl.place(x=850, y=200)
+        percentage_img_lbl.place(x=850, y=210)
 
         instructions_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Instructions (640 x 100px).png')
         instructions_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=instructions_img)
         instructions_img_lbl.image = instructions_img
-        instructions_img_lbl.place(x=80, y=625)
+        instructions_img_lbl.place(x=75, y=625)
 
-        save_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/Save image button(100 × 40px).png')
-        save_btn_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=save_btn_img)
+        save_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Save image (300 × 90px) 3.png')
+        save_btn_img_lbl = tk.Label()
         save_btn_img_lbl.image = save_btn_img
         save_btn_img_lbl.pack()
         save_btn = tk.Button(self, image=save_btn_img, borderwidth=0)
-        save_btn.place(x=850, y=520)
+        save_btn.place(x=849, y=520)
 
 
 
