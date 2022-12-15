@@ -143,7 +143,7 @@ class Main_application_window(tk.Frame):
         instructions_img_lbl.image = instructions_img
         instructions_img_lbl.place(x=75, y=625)
 
-        save_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Save image (300 × 90px) 3.png')
+        save_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Save image (300 × 90px).png')
         save_btn_img_lbl = tk.Label()
         save_btn_img_lbl.image = save_btn_img
         save_btn_img_lbl.pack()
