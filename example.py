@@ -1,15 +1,40 @@
-import tkinter as tk
+# import tkinter as tk
+#
+# root = tk.Tk()
+# root.title("Game")
+#
+# frame = tk.Frame(root)
+# frame.pack()
+#
+# canvas = tk.Canvas(frame, bg="purple", width=700, height=400)
+# canvas.pack()
+#
+# background = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/5. Start.png')
+# canvas.create_image(350, 200, image=background)
+#
+# root.mainloop()
 
-root = tk.Tk()
-root.title("Game")
+from tkinter import *
+from tkinter.ttk import *
+master = Tk()
+master.geometry("200x200")
 
-frame = tk.Frame(root)
-frame.pack()
 
-canvas = tk.Canvas(frame, bg="purple", width=700, height=400)
-canvas.pack()
+def openNewWindow():
+    newWindow = Toplevel(master)
 
-background = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/5. Start.png')
-canvas.create_image(350, 200, image=background)
+    newWindow.title("New Window")
 
-root.mainloop()
+    newWindow.geometry("200x200")
+
+    Label(newWindow, text="This is a new window").pack()
+
+
+label = Label(master, text="This is the main window")
+
+label.pack(pady=10)
+
+btn = Button(master, text="Click to open a new window", command=openNewWindow)
+btn.pack(pady=10)
+
+mainloop()

@@ -14,7 +14,7 @@ class Recognition_application(tk.Tk):
         container.grid_columnconfigure(0, weight=1)
 
         self.frames = {}
-        for F in (Main_menu, Main_application_window, SettingsPage):
+        for F in (Main_menu, Main_application_window):
             self.frame = F(parent=container, controller=self)
 
             self.frames[F] = self.frame
@@ -31,8 +31,11 @@ class Main_menu(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
 
-        def open_settings():
-            top = tk.Toplevel()
+        def openSettingsWindow():
+            newWindow = tk.Toplevel(master=parent)
+            newWindow.title('Settings')
+            newWindow.geometry('1200x800')
+
 
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         bg_img_lbl = tk.Label(self, image=bg_img)
@@ -57,9 +60,7 @@ class Main_menu(tk.Frame):
         settings_img_lbl = tk.Label()
         settings_img_lbl.image = settings_btn_image
         settings_img_lbl.pack()
-        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=lambda: open_settings)
-        # settings_img_btn.bind('<Button>', lambda e: SettingsPage(parent))
-        # controller.show_frame(SettingsPage))
+        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=openSettingsWindow)
         settings_img_btn.place(x=750, y=370)
 
         exit_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png')
@@ -75,15 +76,18 @@ class Main_menu(tk.Frame):
         title_img_lbl.place(x=50, y=30)
 
 
-
-class SettingsPage(tk.Frame):
-    def __init__(self, parent, controller=None):
-        tk.Frame.__init__(self, master=parent)
-
-        bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
-        bg_img_lbl = tk.Label(self, image=bg_img)
-        bg_img_lbl.image = bg_img
-        bg_img_lbl.place(x=0, y=0)
+# class SettingsPage(tk.Frame):
+#     def __init__(self, parent, controller=None):
+#         tk.Frame.__init__(self, master=parent)
+#
+#         newWindow = tk.Toplevel(master=parent)
+#         newWindow.title('Settings')
+#         newWindow.geometry('1200x800')
+#
+#         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+#         bg_img_lbl = tk.Label(self, image=bg_img)
+#         bg_img_lbl.image = bg_img
+#         bg_img_lbl.place(x=0, y=0)
 
 
 class Main_application_window(tk.Frame):
