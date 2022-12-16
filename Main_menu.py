@@ -30,7 +30,7 @@ class RecognitionApplication(tk.Tk):
         frame.tkraise()
 
 
-class SettingsWindow():
+class SettingsWindow:
     def __init__(self, parent=None, controller=None):
         SettingsWindow = tk.Toplevel(master=parent)
         SettingsWindow.title('Settings')
