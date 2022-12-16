@@ -22,8 +22,8 @@ class Recognition_application(tk.Tk):
 
         self.show_frame(Main_menu)
 
-    def show_frame(self, Main_menu):
-        frame = self.frames[Main_menu]
+    def show_frame(self, cont):
+        frame = self.frames[cont]
         frame.tkraise()
 
 
