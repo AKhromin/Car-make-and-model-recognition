@@ -130,17 +130,17 @@ class MainApplicationWindow(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
-        _place_button(bg_frame, 30, 30, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/13. Back (135 × 50px).png', command=lambda: controller.show_frame(MainMenu))
+        _place_button(bg_frame, 30, 30, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Back (135 × 50px).png', command=lambda: controller.show_frame(MainMenu))
         _place_button(bg_frame, 75, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/7. Upload image (300 × 90px).png', command=lambda: print('upload image button clicked'))
         _place_button(bg_frame, 410, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/8. Start Recognition (300 × 90px).png', command=lambda: print('start recognition button clicked'))
-        _place_button(bg_frame, 849, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Save image (300 × 90px).png', command=lambda: print('save image button clicked'))
-        _place_button(bg_frame, 849, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Settings (300 × 90px).png', command=_show_settings_window)
+        _place_button(bg_frame, 849, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Save image (300 × 90px).png', command=lambda: print('save image button clicked'))
+        _place_button(bg_frame, 849, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Settings (300 × 90px).png', command=_show_settings_window)
 
         _place_image(bg_frame, 200, 32, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 52px).png')
         _place_image(bg_frame, 75, 90, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/4. Uploaded image (640 × 420px).png')
         _place_image(bg_frame, 850, 100, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/5. Output (300 × 90px).png')
         _place_image(bg_frame, 850, 210, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/6. Percentage output (300 × 300px).png')
-        _place_image(bg_frame, 75, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Instructions (640 x 100px).png')
+        _place_image(bg_frame, 75, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/9. Instructions (640 x 100px).png')
 
 
 if __name__ == "__main__":

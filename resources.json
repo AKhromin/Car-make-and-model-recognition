@@ -1,13 +1,23 @@
 {
   "image_paths": {
     "background_image": "DESIGN IMAGES/MAIN MENU/3. Main menu background.png",
+
     "main_menu_title_image": "DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png",
     "start_button_image": "DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png",
     "processed_images_button_image": "DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png",
     "settings_button_image": "DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png",
     "exit_button_image": "DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png",
 
-    "main_application_title_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 52px).png"
+    "main_application_title_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 52px).png",
+    "uploaded_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/4. Uploaded image (640 × 420px).png",
+    "output_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/5. Output (300 × 90px).png",
+    "percentage_output_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/6. Percentage output (300 × 300px).png",
+    "upload_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/7. Upload image (300 × 90px).png",
+    "start_recognition_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/8. Start Recognition (300 × 90px).png",
+    "instructions_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/9. Instructions (640 x 100px).png",
+    "save_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Save image (300 × 90px).png",
+    "settings_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Settings (300 × 90px).png",
+    "back_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Back (135 × 50px).png"
   },
   "processed_images_folder": ""
 }
