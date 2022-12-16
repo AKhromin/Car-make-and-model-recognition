@@ -1,9 +1,21 @@
-import json
+def setvalue (dict, key):
+    dict[key] = 1
+    return dict
 
-with open('resources.json') as file:
-    data = json.load(file)
-    # print(data)
-    print(data['image_paths']['background_image'])
+
+button_frames = {}
+button_frames['start_button'] = None
+print('Before: {}'.format(button_frames))
+
+setvalue(button_frames, 'start_button')
+print('After: {}'.format(button_frames))
+
+# import json
+#
+# with open('resources.json') as file:
+#     data = json.load(file)
+#     # print(data)
+#     print(data['image_paths']['background_image'])
 
 # import tkinter as tk
 #

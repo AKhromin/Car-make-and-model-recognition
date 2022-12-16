@@ -56,8 +56,18 @@ class SettingsWindow:
 
 
 class MainMenu(tk.Frame):
+    button_frames = {}  # dictionary list for frames containing all buttons in the MainMenu window
+
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
+
+        # Initialise the dictionary list of buttons, with None values
+        self.button_frames['start_button'] = None
+        self.button_frames['processed_images_button'] = None
+        self.button_frames['settings_button'] = None
+        self.button_frames['exit_button'] = None
+
+        # print(self.button_frames['start_button'])
 
         def _show_settings_window():
             SettingsWindow()
@@ -70,15 +80,15 @@ class MainMenu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
 
-        def _place_button(parent_frame, f_width, f_height, path, command):
-            frame = tk.Frame(parent_frame)
-            frame.place(x=f_width, y=f_height)
+        def _place_button(parent_frame, button_name, f_width, f_height, path, command):
+            self.button_frames[button_name] = tk.Frame(parent_frame)
+            self.button_frames[button_name].place(x=f_width, y=f_height)
 
             img = tk.PhotoImage(master=parent, file=path)
             img_lbl = tk.Label()
             img_lbl.image = img
             img_lbl.pack()
-            img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
+            img_btn = tk.Button(self.button_frames[button_name], image=img, borderwidth=0, command=command)
             img_btn.pack()
 
         def _place_image(parent_frame, f_width, f_height, path):
@@ -90,17 +100,25 @@ class MainMenu(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
-        _place_button(bg_frame, 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(MainApplicationWindow))
-        _place_button(bg_frame, 750, 200, data['image_paths']['processed_images_button_image'], command=lambda: print('processed images button click'))
-        _place_button(bg_frame, 750, 370, data['image_paths']['settings_button_image'], command=_show_settings_window)
-        _place_button(bg_frame, 750, 540, data['image_paths']['exit_button_image'], command=lambda: sys.exit())
+        _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(MainApplicationWindow))
+        _place_button(bg_frame, 'processed_images_button', 750, 200, data['image_paths']['processed_images_button_image'], command=lambda: print('processed images button click'))
+        _place_button(bg_frame, 'settings_button', 750, 370, data['image_paths']['settings_button_image_mm'], command=_show_settings_window)
+        _place_button(bg_frame, 'exit_button', 750, 540, data['image_paths']['exit_button_image'], command=lambda: sys.exit())
 
         _place_image(bg_frame, 50, 30, data['image_paths']['main_menu_title_image'])
 
 
 class MainApplicationWindow(tk.Frame):
+    button_frames = {}  # dictionary list for frames containing all buttons in the MainApplicationWindow
+
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
+
+        self.button_frames['back_button'] = None
+        self.button_frames['upload_image_button'] = None
+        self.button_frames['start_recognition_button'] = None
+        self.button_frames['save_image_button'] = None
+        self.button_frames['settings_button'] = None
 
         def _show_settings_window():
             SettingsWindow()
@@ -133,11 +151,11 @@ class MainApplicationWindow(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
-        _place_button(bg_frame, 30, 30, data['image_paths']['back_image'], command=lambda: controller.show_frame(MainMenu))
-        _place_button(bg_frame, 75, 520, data['image_paths']['upload_image'], command=lambda: print('upload image button clicked'))
-        _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_image'], command=lambda: print('start recognition button clicked'))
-        _place_button(bg_frame, 849, 520, data['image_paths']['save_image'], command=lambda: print('save image button clicked'))
-        _place_button(bg_frame, 849, 625, data['image_paths']['settings_image'], command=_show_settings_window)
+        _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(MainMenu))
+        _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: print('upload image button clicked'))
+        _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: print('start recognition button clicked'))
+        _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: print('save image button clicked'))
+        _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'], command=_show_settings_window)
 
         _place_image(bg_frame, 200, 32, data['image_paths']['main_application_title_image'])
         _place_image(bg_frame, 75, 90, data['image_paths']['uploaded_image'])
