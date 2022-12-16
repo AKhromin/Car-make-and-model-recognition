@@ -27,6 +27,25 @@ class Recognition_application(tk.Tk):
         frame.tkraise()
 
 
+class Settings_window():
+    def __init__(self, parent=None, controller=None):
+        SettingsWindow = tk.Toplevel(master=parent)
+        SettingsWindow.title('Settings')
+        SettingsWindow.geometry('1200x800')
+
+        bg_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        bg_img_lbl = tk.Label(SettingsWindow, image=bg_img)
+        bg_img_lbl.image = bg_img
+        bg_img_lbl.place(x=0, y=0)
+
+        back_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
+        back_img_lbl = tk.Label()
+        back_img_lbl.image = back_btn_image
+        back_img_lbl.pack()
+        back_img_btn = tk.Button(SettingsWindow, image=back_btn_image, borderwidth=0)
+        back_img_btn.place(x=30, y=30)
+
+
 class Main_menu(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
@@ -35,21 +54,7 @@ class Main_menu(tk.Frame):
         # MainMainWindow.geometry('1200x800')
 
         def ShowSettingsWindow():
-            SettingsWindow = tk.Toplevel(master=parent)
-            SettingsWindow.title('Settings')
-            SettingsWindow.geometry('1200x800')
-
-            bg_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
-            bg_img_lbl = tk.Label(SettingsWindow, image=bg_img)
-            bg_img_lbl.image = bg_img
-            bg_img_lbl.place(x=0, y=0)
-
-            back_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-            back_img_lbl = tk.Label()
-            back_img_lbl.image = back_btn_image
-            back_img_lbl.pack()
-            back_img_btn = tk.Button(SettingsWindow, image=back_btn_image, borderwidth=0, command=lambda: controller.show_frame(Main_menu))
-            back_img_btn.place(x=30, y=30)
+            Settings_window()
 
         bg_frame = tk.Frame(self, width=1200, height=800)
         bg_frame.pack()
@@ -113,14 +118,7 @@ class Main_application_window(tk.Frame):
         tk.Frame.__init__(self, parent)
 
         def ShowSettingsWindow():
-            SettingsWindow = tk.Toplevel(master=parent)
-            SettingsWindow.title('Settings')
-            SettingsWindow.geometry('1200x800')
-
-            bg_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
-            bg_img_lbl = tk.Label(SettingsWindow, image=bg_img)
-            bg_img_lbl.image = bg_img
-            bg_img_lbl.place(x=0, y=0)
+            Settings_window()
 
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         bg_img_lbl = tk.Label(self, image=bg_img)
