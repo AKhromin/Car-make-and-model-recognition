@@ -38,12 +38,18 @@ class SettingsWindow():
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
-        back_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-        back_img_lbl = tk.Label()
-        back_img_lbl.image = back_btn_image
-        back_img_lbl.pack()
-        back_img_btn = tk.Button(SettingsWindow, image=back_btn_image, borderwidth=0)
-        back_img_btn.place(x=30, y=30)
+        def _place_button(f_width, f_height, path, command):
+            frame = tk.Frame(SettingsWindow)
+            frame.place(x=f_width, y=f_height)
+
+            img = tk.PhotoImage(master=parent, file=path)
+            img_lbl = tk.Label()
+            img_lbl.image = img
+            img_lbl.pack()
+            img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
+            img_btn.pack()
+
+        _place_button(30, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: print('start button clicked'))
 
 
 class MainMenu(tk.Frame):
