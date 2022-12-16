@@ -18,7 +18,6 @@ class RecognitionApplication(tk.Tk):
         container.grid_rowconfigure(0, weight=1)
         container.grid_columnconfigure(0, weight=1)
 
-        # self.frames = {}
         for F in (Main_menu.MainMenu, Main_application_window.MainApplicationWindow):
             # print("Instantiating", F)
             # instantiation of all windows
