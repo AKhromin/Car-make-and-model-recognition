@@ -19,9 +19,9 @@
     "settings_button_image_ma": "DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Settings (300 × 90px).png",
     "back_button_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Back (135 × 50px).png",
 
-    "folder_path_image": "DESIGN IMAGES/SETTINGS MENU/4. Folder Path (300 × 90px).png",
-    "confirm_button_image": "DESIGN IMAGES/SETTINGS MENU/5. Confirm (300 x 90px).png",
-    "browse_button_image": "DESIGN IMAGES/SETTINGS MENU/6. Browse (300 × 90px).png"
+    "folder_path_image": "DESIGN IMAGES/SETTINGS MENU/4. Folder Path (400 × 135px).png",
+    "confirm_button_image": "DESIGN IMAGES/SETTINGS MENU/5. Confirm (400 x 135px).png",
+    "browse_button_image": "DESIGN IMAGES/SETTINGS MENU/6. Browse (400 × 135px).png"
   },
   "processed_images_folder": ""
 }
