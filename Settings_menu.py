@@ -6,7 +6,7 @@ with open('resources.json') as file:
 
 
 class SettingsWindow:
-    def __init__(self, parent=None, controller=None):
+    def __init__(self, parent=None):
         SettingsWindow = tk.Toplevel(master=parent)
         SettingsWindow.title('Settings')
         SettingsWindow.geometry('1200x800')
