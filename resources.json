@@ -17,7 +17,9 @@
     "instructions_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/9. Instructions (640 x 100px).png",
     "save_button_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Save image (300 × 90px).png",
     "settings_button_image_ma": "DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Settings (300 × 90px).png",
-    "back_button_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Back (135 × 50px).png"
+    "back_button_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Back (135 × 50px).png",
+
+    "folder_path_image": "DESIGN IMAGES/SETTINGS WINDOW/4. Folder Path.png"
   },
   "processed_images_folder": ""
 }

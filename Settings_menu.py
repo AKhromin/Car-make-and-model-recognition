@@ -4,6 +4,8 @@ import json
 with open('resources.json') as file:
     data = json.load(file)
 
+folder_path = ''
+
 
 class SettingsWindow:
     def __init__(self, parent=None):
@@ -27,4 +29,15 @@ class SettingsWindow:
             img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
             img_btn.pack()
 
-        _place_button(30, 30, data['image_paths']['start_button_image'], command=lambda: print('start button clicked in settings'))
+        folder_path_entry = tk.Entry(SettingsWindow)
+        folder_path_entry.pack()
+
+        def get_input():
+            input = folder_path_entry.get()
+            print(input)
+
+        button1 = tk.Button(SettingsWindow, text='Confirm', command=get_input)
+        button1.pack()
+
+
+        # _place_button(30, 30, data['image_paths']['start_button_image'], command=lambda: print('start button clicked in settings'))
