@@ -91,7 +91,7 @@ class MainMenu(tk.Frame):
             img_lbl.pack()
 
         _place_button(bg_frame, 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(MainApplicationWindow))
-        _place_button(bg_frame, 750, 200, data['image_paths']['processed_images_button'], command=lambda: print('processed images button click'))
+        _place_button(bg_frame, 750, 200, data['image_paths']['processed_images_button_image'], command=lambda: print('processed images button click'))
         _place_button(bg_frame, 750, 370, data['image_paths']['settings_button_image'], command=_show_settings_window)
         _place_button(bg_frame, 750, 540, data['image_paths']['exit_button_image'], command=lambda: sys.exit())
 
