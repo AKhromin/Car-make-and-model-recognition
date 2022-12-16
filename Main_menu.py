@@ -49,7 +49,7 @@ class SettingsWindow():
             img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
             img_btn.pack()
 
-        _place_button(30, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: print('start button clicked'))
+        _place_button(30, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: print('start button clicked in settings'))
 
 
 class MainMenu(tk.Frame):
