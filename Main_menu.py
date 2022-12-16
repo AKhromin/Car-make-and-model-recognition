@@ -1,8 +1,11 @@
 import sys
 import tkinter as tk
+import json
 from tkinter import ttk
 # from PIL import Image, ImageTk
 
+with open('resources.json') as file:
+    data = json.load(file)
 
 class RecognitionApplication(tk.Tk):
     def __init__(self, *args, **kwargs):
@@ -33,7 +36,7 @@ class SettingsWindow():
         SettingsWindow.title('Settings')
         SettingsWindow.geometry('1200x800')
 
-        bg_img = tk.PhotoImage(file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        bg_img = tk.PhotoImage(file=data['image_paths']['background_image'])
         bg_img_lbl = tk.Label(SettingsWindow, image=bg_img)
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
@@ -49,7 +52,7 @@ class SettingsWindow():
             img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
             img_btn.pack()
 
-        _place_button(30, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: print('start button clicked in settings'))
+        _place_button(30, 30, data['image_paths']['start_button_image'], command=lambda: print('start button clicked in settings'))
 
 
 class MainMenu(tk.Frame):
@@ -62,7 +65,7 @@ class MainMenu(tk.Frame):
         bg_frame = tk.Frame(self, width=1200, height=800)
         bg_frame.pack()
 
-        bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        bg_img = tk.PhotoImage(master=parent, file=data['image_paths']['background_image'])
         bg_img_lbl = tk.Label(bg_frame, image=bg_img)
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
@@ -87,12 +90,12 @@ class MainMenu(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
-        _place_button(bg_frame, 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: controller.show_frame(MainApplicationWindow))
-        _place_button(bg_frame, 750, 200, 'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png', command=lambda: print('processed images button click'))
-        _place_button(bg_frame, 750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png', command=_show_settings_window)
-        _place_button(bg_frame, 750, 540, 'DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png', command=lambda: sys.exit())
+        _place_button(bg_frame, 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(MainApplicationWindow))
+        _place_button(bg_frame, 750, 200, data['image_paths']['processed_images_button'], command=lambda: print('processed images button click'))
+        _place_button(bg_frame, 750, 370, data['image_paths']['settings_button_image'], command=_show_settings_window)
+        _place_button(bg_frame, 750, 540, data['image_paths']['exit_button_image'], command=lambda: sys.exit())
 
-        _place_image(bg_frame, 50, 30, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
+        _place_image(bg_frame, 50, 30, data['image_paths']['main_menu_title_image'])
 
 
 class MainApplicationWindow(tk.Frame):
@@ -105,7 +108,7 @@ class MainApplicationWindow(tk.Frame):
         bg_frame = tk.Frame(self, width=1200, height=800)
         bg_frame.pack()
 
-        bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        bg_img = tk.PhotoImage(master=parent, file=data['image_paths']['background_image'])
         bg_img_lbl = tk.Label(bg_frame, image=bg_img)
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
@@ -130,17 +133,17 @@ class MainApplicationWindow(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
-        _place_button(bg_frame, 30, 30, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Back (135 × 50px).png', command=lambda: controller.show_frame(MainMenu))
-        _place_button(bg_frame, 75, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/7. Upload image (300 × 90px).png', command=lambda: print('upload image button clicked'))
-        _place_button(bg_frame, 410, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/8. Start Recognition (300 × 90px).png', command=lambda: print('start recognition button clicked'))
-        _place_button(bg_frame, 849, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Save image (300 × 90px).png', command=lambda: print('save image button clicked'))
-        _place_button(bg_frame, 849, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Settings (300 × 90px).png', command=_show_settings_window)
+        _place_button(bg_frame, 30, 30, data['image_paths']['back_image'], command=lambda: controller.show_frame(MainMenu))
+        _place_button(bg_frame, 75, 520, data['image_paths']['upload_image'], command=lambda: print('upload image button clicked'))
+        _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_image'], command=lambda: print('start recognition button clicked'))
+        _place_button(bg_frame, 849, 520, data['image_paths']['save_image'], command=lambda: print('save image button clicked'))
+        _place_button(bg_frame, 849, 625, data['image_paths']['settings_image'], command=_show_settings_window)
 
-        _place_image(bg_frame, 200, 32, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 52px).png')
-        _place_image(bg_frame, 75, 90, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/4. Uploaded image (640 × 420px).png')
-        _place_image(bg_frame, 850, 100, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/5. Output (300 × 90px).png')
-        _place_image(bg_frame, 850, 210, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/6. Percentage output (300 × 300px).png')
-        _place_image(bg_frame, 75, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/9. Instructions (640 x 100px).png')
+        _place_image(bg_frame, 200, 32, data['image_paths']['main_application_title_image'])
+        _place_image(bg_frame, 75, 90, data['image_paths']['uploaded_image'])
+        _place_image(bg_frame, 850, 100, data['image_paths']['output_image'])
+        _place_image(bg_frame, 850, 210, data['image_paths']['percentage_output_image'])
+        _place_image(bg_frame, 75, 625, data['image_paths']['instructions_image'])
 
 
 if __name__ == "__main__":

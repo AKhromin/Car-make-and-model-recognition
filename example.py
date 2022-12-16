@@ -1,3 +1,10 @@
+import json
+
+with open('resources.json') as file:
+    data = json.load(file)
+    # print(data)
+    print(data['image_paths']['background_image'])
+
 # import tkinter as tk
 #
 # root = tk.Tk()
@@ -14,30 +21,30 @@
 #
 # root.mainloop()
 
-from tkinter import *
-from tkinter.ttk import *
-master = Tk()
-master.geometry("200x200")
-
-
-def openNewWindow():
-    newWindow = Toplevel(master)
-
-    newWindow.title("New Window")
-
-    newWindow.geometry("200x200")
-
-    Label(newWindow, text="This is a new window").pack()
-
-
-label = Label(master, text="This is the main window")
-
-label.pack(pady=10)
-
-btn = Button(master, text="Click to open a new window", command=openNewWindow)
-btn.pack(pady=10)
-
-mainloop()
+# from tkinter import *
+# from tkinter.ttk import *
+# master = Tk()
+# master.geometry("200x200")
+#
+#
+# def openNewWindow():
+#     newWindow = Toplevel(master)
+#
+#     newWindow.title("New Window")
+#
+#     newWindow.geometry("200x200")
+#
+#     Label(newWindow, text="This is a new window").pack()
+#
+#
+# label = Label(master, text="This is the main window")
+#
+# label.pack(pady=10)
+#
+# btn = Button(master, text="Click to open a new window", command=openNewWindow)
+# btn.pack(pady=10)
+#
+# mainloop()
 
 # start_btn_frame = tk.Frame(bg_frame)
 # start_btn_frame.place(x=750, y=30)
