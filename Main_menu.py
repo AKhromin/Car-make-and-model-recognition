@@ -7,19 +7,18 @@ import Main_application_window
 with open('resources.json') as file:
     data = json.load(file)
 
+
 class MainMenu(tk.Frame):
     button_frames = {}  # dictionary list for frames containing all buttons in the MainMenu window
 
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        print("Running constructor for MainMenu")
+        # print("Running constructor for MainMenu", MainMenu.__bases__[0].__name__)
         # Initialise the dictionary list of buttons, with None values
         self.button_frames['start_button'] = None
         self.button_frames['processed_images_button'] = None
         self.button_frames['settings_button'] = None
         self.button_frames['exit_button'] = None
-
-        # print(self.button_frames['start_button'])
 
         def _show_settings_window():
             Settings_menu.SettingsWindow()

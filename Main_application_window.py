@@ -12,7 +12,7 @@ class MainApplicationWindow(tk.Frame):
 
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        print("Running constructor for Main Application Window")
+        # print("Running constructor for Main Application Window")
         self.button_frames['back_button'] = None
         self.button_frames['upload_image_button'] = None
         self.button_frames['start_recognition_button'] = None

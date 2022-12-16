@@ -1,9 +1,6 @@
-import sys
 import tkinter as tk
 import json
-from tkinter import ttk
 import Main_application_window
-import Settings_menu
 import Main_menu
 
 with open('resources.json') as file:
@@ -12,6 +9,7 @@ with open('resources.json') as file:
 
 class RecognitionApplication(tk.Tk):
     frames = {}
+
     def __init__(self, *args, **kwargs):
         tk.Tk.__init__(self, *args, **kwargs)
         container = tk.Frame(self, height=1200, width=800)
