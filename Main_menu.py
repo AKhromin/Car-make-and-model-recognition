@@ -4,7 +4,7 @@ from tkinter import ttk
 # from PIL import Image, ImageTk
 
 
-class Recognition_application(tk.Tk):
+class RecognitionApplication(tk.Tk):
     def __init__(self, *args, **kwargs):
         tk.Tk.__init__(self, *args, **kwargs)
         container = tk.Frame(self, height=1200, width=800)
@@ -14,20 +14,20 @@ class Recognition_application(tk.Tk):
         container.grid_columnconfigure(0, weight=1)
 
         self.frames = {}
-        for F in (Main_menu, Main_application_window):
+        for F in (MainMenu, MainApplicationWindow):
             self.frame = F(parent=container, controller=self)
 
             self.frames[F] = self.frame
             self.frame.grid(row=0, column=0, sticky="nsew")
 
-        self.show_frame(Main_menu)
+        self.show_frame(MainMenu)
 
     def show_frame(self, cont):
         frame = self.frames[cont]
         frame.tkraise()
 
 
-class Settings_window():
+class SettingsWindow():
     def __init__(self, parent=None, controller=None):
         SettingsWindow = tk.Toplevel(master=parent)
         SettingsWindow.title('Settings')
@@ -46,15 +46,12 @@ class Settings_window():
         back_img_btn.place(x=30, y=30)
 
 
-class Main_menu(tk.Frame):
+class MainMenu(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        # MainMainWindow = tk.Toplevel(master=parent)
-        # MainMainWindow.title('Main Meny')
-        # MainMainWindow.geometry('1200x800')
 
-        def ShowSettingsWindow():
-            Settings_window()
+        def _show_settings_window():
+            SettingsWindow()
 
         bg_frame = tk.Frame(self, width=1200, height=800)
         bg_frame.pack()
@@ -75,95 +72,73 @@ class Main_menu(tk.Frame):
             img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
             img_btn.pack()
 
-        _place_button(750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: controller.show_frame(Main_application_window))
+        def _place_image(f_width, f_height, path):
+            frame = tk.Frame(bg_frame)
+            frame.place(x=f_width, y=f_height)
+
+            img = tk.PhotoImage(master=parent, file=path)
+            img_lbl = tk.Label(frame, highlightthickness=0, borderwidth=0, image=img)
+            img_lbl.image = img
+            img_lbl.pack()
+
+        _place_button(750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: controller.show_frame(MainApplicationWindow))
         _place_button(750, 200, 'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png', command=lambda: print('processed images button click'))
-        _place_button(750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png', command=ShowSettingsWindow)
+        _place_button(750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png', command=_show_settings_window)
         _place_button(750, 540, 'DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png', command=lambda: sys.exit())
 
-        title_img_frame = tk.Frame(bg_frame)
-        title_img_frame.place(x=50, y=30)
-
-        title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
-        title_img_lbl = tk.Label(title_img_frame, highlightthickness=0, borderwidth=0, image=title_img)
-        title_img_lbl.image = title_img
-        title_img_lbl.pack()
+        _place_image(50, 30, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
 
 
-class Main_application_window(tk.Frame):
+class MainApplicationWindow(tk.Frame):
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
 
-        def ShowSettingsWindow():
-            Settings_window()
+        def _show_settings_window():
+            SettingsWindow()
+
+        bg_frame = tk.Frame(self, width=1200, height=800)
+        bg_frame.pack()
 
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
-        bg_img_lbl = tk.Label(self, image=bg_img)
+        bg_img_lbl = tk.Label(bg_frame, image=bg_img)
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
-        back_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/13. Back (135 × 50px).png')
-        back_img_lbl = tk.Label()
-        back_img_lbl.image = back_btn_image
-        back_img_lbl.pack()
-        back_img_btn = tk.Button(self, image=back_btn_image, borderwidth=0, command=lambda: controller.show_frame(Main_menu))
-        back_img_btn.place(x=30, y=30)
+        def _place_button(f_width, f_height, path, command):
+            frame = tk.Frame(bg_frame)
+            frame.place(x=f_width, y=f_height)
 
-        title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 52px).png')
-        title_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=title_img)
-        title_img_lbl.image = title_img
-        title_img_lbl.place(x=200, y=32)
+            img = tk.PhotoImage(master=parent, file=path)
+            img_lbl = tk.Label()
+            img_lbl.image = img
+            img_lbl.pack()
+            img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
+            img_btn.pack()
 
-        uploaded_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/4. Uploaded image (640 × 420px).png')
-        uploaded_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=uploaded_img)
-        uploaded_img_lbl.image = uploaded_img
-        uploaded_img_lbl.place(x=75, y=90)
+        def _place_image(f_width, f_height, path):
+            frame = tk.Frame(bg_frame)
+            frame.place(x=f_width, y=f_height)
 
-        upload_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/7. Upload image (300 × 90px).png')
-        upload_btn_lbl = tk.Label()
-        upload_btn_lbl.image = upload_btn_img
-        upload_btn_lbl.pack()
-        upload_btn = tk.Button(self, image=upload_btn_img, borderwidth=0)
-        upload_btn.place(x=75, y=520)
+            img = tk.PhotoImage(master=parent, file=path)
+            img_lbl = tk.Label(frame, highlightthickness=0, borderwidth=0, image=img)
+            img_lbl.image = img
+            img_lbl.pack()
 
-        start_rec_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/8. Start Recognition (300 × 90px).png')
-        start_rec_btn_lbl = tk.Label()
-        start_rec_btn_lbl.image = start_rec_btn_img
-        start_rec_btn_lbl.pack()
-        start_rec_btn = tk.Button(self, image=start_rec_btn_img, borderwidth=0)
-        start_rec_btn.place(x=410, y=520)
+        _place_button(30, 30, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/13. Back (135 × 50px).png', command=lambda: controller.show_frame(MainMenu))
+        _place_button(75, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/7. Upload image (300 × 90px).png', command=lambda: print('upload image button clicked'))
+        _place_button(410, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/8. Start Recognition (300 × 90px).png', command=lambda: print('start recognition button clicked'))
+        _place_button(849, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Save image (300 × 90px).png', command=lambda: print('save image button clicked'))
+        _place_button(849, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Settings (300 × 90px).png', command=_show_settings_window)
 
-        output_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/5. Output (300 × 90px).png')
-        output_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=output_img)
-        output_img_lbl.image = output_img
-        output_img_lbl.place(x=850, y=100)
-
-        percentage_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/6. Percentage output (300 × 300px).png')
-        percentage_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=percentage_img)
-        percentage_img_lbl.image = percentage_img
-        percentage_img_lbl.place(x=850, y=210)
-
-        instructions_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Instructions (640 x 100px).png')
-        instructions_img_lbl = tk.Label(self, highlightthickness=0, borderwidth=0, image=instructions_img)
-        instructions_img_lbl.image = instructions_img
-        instructions_img_lbl.place(x=75, y=625)
-
-        save_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Save image (300 × 90px).png')
-        save_btn_img_lbl = tk.Label()
-        save_btn_img_lbl.image = save_btn_img
-        save_btn_img_lbl.pack()
-        save_btn = tk.Button(self, image=save_btn_img, borderwidth=0)
-        save_btn.place(x=849, y=520)
-
-        settings_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Settings (300 × 90px).png')
-        settings_img_lbl = tk.Label()
-        settings_img_lbl.image = settings_btn_image
-        settings_img_lbl.pack()
-        settings_img_btn = tk.Button(self, image=settings_btn_image, borderwidth=0, command=ShowSettingsWindow)
-        settings_img_btn.place(x=849, y=625)
+        _place_image(200, 32, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 52px).png')
+        _place_image(75, 90, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/4. Uploaded image (640 × 420px).png')
+        _place_image(850, 100, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/5. Output (300 × 90px).png')
+        _place_image(850, 210, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/6. Percentage output (300 × 300px).png')
+        _place_image(75, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Instructions (640 x 100px).png')
 
 
 if __name__ == "__main__":
-    testObj = Recognition_application()
+    testObj = RecognitionApplication()
     testObj.geometry('1200x800')
     testObj.title('Car recognition application')
     #testObj.minsize(1200, 800)
