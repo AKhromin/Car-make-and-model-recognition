@@ -64,45 +64,21 @@ class Main_menu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
 
-        start_btn_frame = tk.Frame(bg_frame)
-        start_btn_frame.place(x=750, y=30)
+        def _place_button(f_width, f_height, path, command):
+            frame = tk.Frame(bg_frame)
+            frame.place(x=f_width, y=f_height)
 
-        start_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-        start_lbl = tk.Label()
-        start_lbl.image = start_btn_img
-        start_lbl.pack()
-        start_btn = tk.Button(start_btn_frame, image=start_btn_img, borderwidth=0, command=lambda: controller.show_frame(Main_application_window))
-        start_btn.pack()
+            img = tk.PhotoImage(master=parent, file=path)
+            img_lbl = tk.Label()
+            img_lbl.image = img
+            img_lbl.pack()
+            img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
+            img_btn.pack()
 
-        processed_btn_img_frame = tk.Frame(bg_frame)
-        processed_btn_img_frame.place(x=750, y=200)
-
-        processed_btn_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png')
-        processed_img_lbl = tk.Label()
-        processed_img_lbl.image = processed_btn_img
-        processed_img_lbl.pack()
-        processed_btn = tk.Button(processed_btn_img_frame, image=processed_btn_img, borderwidth=0, command=lambda: print('processed images button click'))
-        processed_btn.pack()
-
-        settings_btn_img_frame = tk.Frame(bg_frame)
-        settings_btn_img_frame.place(x=750, y=370)
-
-        settings_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png')
-        settings_img_lbl = tk.Label()
-        settings_img_lbl.image = settings_btn_image
-        settings_img_lbl.pack()
-        settings_img_btn = tk.Button(settings_btn_img_frame, image=settings_btn_image, borderwidth=0, command=ShowSettingsWindow)
-        settings_img_btn.pack()
-
-        exit_btn_img_frame = tk.Frame(bg_frame)
-        exit_btn_img_frame.place(x=750, y=540)
-
-        exit_btn_image = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png')
-        exit_btn_image_lbl = tk.Label()
-        exit_btn_image_lbl.image = exit_btn_image
-        exit_btn_image_lbl.pack()
-        exit_btn = tk.Button(exit_btn_img_frame, image=exit_btn_image, borderwidth=0, command=lambda: sys.exit())
-        exit_btn.pack()
+        _place_button(750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: controller.show_frame(Main_application_window))
+        _place_button(750, 200, 'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png', command=lambda: print('processed images button click'))
+        _place_button(750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png', command=ShowSettingsWindow)
+        _place_button(750, 540, 'DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png', command=lambda: sys.exit())
 
         title_img_frame = tk.Frame(bg_frame)
         title_img_frame.place(x=50, y=30)
