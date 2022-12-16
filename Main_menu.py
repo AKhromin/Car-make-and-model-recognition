@@ -67,8 +67,8 @@ class MainMenu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
 
-        def _place_button(f_width, f_height, path, command):
-            frame = tk.Frame(bg_frame)
+        def _place_button(parent_frame, f_width, f_height, path, command):
+            frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
 
             img = tk.PhotoImage(master=parent, file=path)
@@ -78,8 +78,8 @@ class MainMenu(tk.Frame):
             img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
             img_btn.pack()
 
-        def _place_image(f_width, f_height, path):
-            frame = tk.Frame(bg_frame)
+        def _place_image(parent_frame, f_width, f_height, path):
+            frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
 
             img = tk.PhotoImage(master=parent, file=path)
@@ -87,12 +87,12 @@ class MainMenu(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
-        _place_button(750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: controller.show_frame(MainApplicationWindow))
-        _place_button(750, 200, 'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png', command=lambda: print('processed images button click'))
-        _place_button(750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png', command=_show_settings_window)
-        _place_button(750, 540, 'DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png', command=lambda: sys.exit())
+        _place_button(bg_frame, 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png', command=lambda: controller.show_frame(MainApplicationWindow))
+        _place_button(bg_frame, 750, 200, 'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png', command=lambda: print('processed images button click'))
+        _place_button(bg_frame, 750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png', command=_show_settings_window)
+        _place_button(bg_frame, 750, 540, 'DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png', command=lambda: sys.exit())
 
-        _place_image(50, 30, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
+        _place_image(bg_frame, 50, 30, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
 
 
 class MainApplicationWindow(tk.Frame):
