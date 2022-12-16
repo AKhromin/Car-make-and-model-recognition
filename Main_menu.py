@@ -2,10 +2,10 @@ import sys
 import tkinter as tk
 import json
 from tkinter import ttk
-# from PIL import Image, ImageTk
 
 with open('resources.json') as file:
     data = json.load(file)
+
 
 class RecognitionApplication(tk.Tk):
     def __init__(self, *args, **kwargs):
