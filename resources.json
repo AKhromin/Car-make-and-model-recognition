@@ -1,0 +1,9 @@
+{
+  "image_paths": {
+    "start_button_image": "DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png",
+    "processed_images_button_image": "DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png",
+    "settings_button_image": "DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png"
+  },
+
+  "processed_images_folder": ""
+}
