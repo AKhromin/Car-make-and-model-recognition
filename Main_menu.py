@@ -110,8 +110,8 @@ class MainApplicationWindow(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
-        def _place_button(f_width, f_height, path, command):
-            frame = tk.Frame(bg_frame)
+        def _place_button(parent_frame, f_width, f_height, path, command):
+            frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
 
             img = tk.PhotoImage(master=parent, file=path)
@@ -121,8 +121,8 @@ class MainApplicationWindow(tk.Frame):
             img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
             img_btn.pack()
 
-        def _place_image(f_width, f_height, path):
-            frame = tk.Frame(bg_frame)
+        def _place_image(parent_frame, f_width, f_height, path):
+            frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
 
             img = tk.PhotoImage(master=parent, file=path)
@@ -130,24 +130,21 @@ class MainApplicationWindow(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
-        _place_button(30, 30, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/13. Back (135 × 50px).png', command=lambda: controller.show_frame(MainMenu))
-        _place_button(75, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/7. Upload image (300 × 90px).png', command=lambda: print('upload image button clicked'))
-        _place_button(410, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/8. Start Recognition (300 × 90px).png', command=lambda: print('start recognition button clicked'))
-        _place_button(849, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Save image (300 × 90px).png', command=lambda: print('save image button clicked'))
-        _place_button(849, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Settings (300 × 90px).png', command=_show_settings_window)
+        _place_button(bg_frame, 30, 30, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/13. Back (135 × 50px).png', command=lambda: controller.show_frame(MainMenu))
+        _place_button(bg_frame, 75, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/7. Upload image (300 × 90px).png', command=lambda: print('upload image button clicked'))
+        _place_button(bg_frame, 410, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/8. Start Recognition (300 × 90px).png', command=lambda: print('start recognition button clicked'))
+        _place_button(bg_frame, 849, 520, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Save image (300 × 90px).png', command=lambda: print('save image button clicked'))
+        _place_button(bg_frame, 849, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Settings (300 × 90px).png', command=_show_settings_window)
 
-        _place_image(200, 32, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 52px).png')
-        _place_image(75, 90, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/4. Uploaded image (640 × 420px).png')
-        _place_image(850, 100, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/5. Output (300 × 90px).png')
-        _place_image(850, 210, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/6. Percentage output (300 × 300px).png')
-        _place_image(75, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Instructions (640 x 100px).png')
+        _place_image(bg_frame, 200, 32, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 52px).png')
+        _place_image(bg_frame, 75, 90, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/4. Uploaded image (640 × 420px).png')
+        _place_image(bg_frame, 850, 100, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/5. Output (300 × 90px).png')
+        _place_image(bg_frame, 850, 210, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/6. Percentage output (300 × 300px).png')
+        _place_image(bg_frame, 75, 625, 'DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Instructions (640 x 100px).png')
 
 
 if __name__ == "__main__":
     testObj = RecognitionApplication()
     testObj.geometry('1200x800')
     testObj.title('Car recognition application')
-    #testObj.minsize(1200, 800)
-    #testObj.maxsize(1200, 800)
-    # testObj.attributes('-fullscreen', True)
     testObj.mainloop()

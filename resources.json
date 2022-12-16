@@ -1,9 +1,13 @@
 {
   "image_paths": {
+    "background_image": "DESIGN IMAGES/MAIN MENU/3. Main menu background.png",
+    "main_menu_title_image": "DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png",
     "start_button_image": "DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png",
     "processed_images_button_image": "DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png",
-    "settings_button_image": "DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png"
-  },
+    "settings_button_image": "DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png",
+    "exit_button_image": "DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png",
 
+    "main_application_title_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/3. Title (800 × 52px).png"
+  },
   "processed_images_folder": ""
 }
