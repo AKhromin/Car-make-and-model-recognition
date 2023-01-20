@@ -20,11 +20,6 @@ class SettingsWindow:
         bg_frame = tk.Frame(SettingsWindow, width=1200, height=800)
         bg_frame.pack()
 
-        bg_img = tk.PhotoImage(file=data['image_paths']['background_image'])
-        bg_img_lbl = tk.Label(SettingsWindow, image=bg_img)
-        bg_img_lbl.image = bg_img
-        bg_img_lbl.place(x=0, y=0)
-
         def _place_button(parent_frame, f_width, f_height, path, command):
             frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
@@ -33,7 +28,7 @@ class SettingsWindow:
             img_lbl = tk.Label()
             img_lbl.image = img
             img_lbl.pack()
-            img_btn = tk.Button(SettingsWindow, image=img, borderwidth=0, command=command)
+            img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
             img_btn.pack()
 
         def _place_image(parent_frame, f_width, f_height, path):
@@ -45,8 +40,20 @@ class SettingsWindow:
             img_lbl.image = img
             img_lbl.pack()
 
-        _place_button(bg_frame, 400, 135, data['image_paths']['browse_button_image'],
-                      command=lambda: print('browse button clicked'))
+        folder_path_entry = tk.Entry(SettingsWindow, bd=10)
+        folder_path_entry.place(x=0, y=0)
+        # folder_path_entry.pack(side='top', fill='both', expand=1)
+
+        def get_input():
+            input = folder_path_entry.get()
+            print(input)
+
+        _place_image(SettingsWindow, 0, 0, data['image_paths']['background_image'])
+        _place_image(SettingsWindow, 200, 110, data['image_paths']['folder_path_image'])
+        _place_button(SettingsWindow, 400, 280, data['image_paths']['confirm_button_image'], command=lambda: get_input())
+        # _place_button(SettingsWindow, 400, 280, data['image_paths']['confirm_button_image'], command=lambda: print('confirm button clicked'))
+        _place_button(SettingsWindow, 400, 450, data['image_paths']['browse_button_image'], command=lambda: print('browse button clicked'))
+
 
         # _place_image(SettingsWindow, 50, 30, data['image_paths']['folder_path_image'])
         # folder_path_entry = tk.Entry(SettingsWindow)
