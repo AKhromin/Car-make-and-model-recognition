@@ -67,4 +67,3 @@ class SettingsWindow:
         _place_button(SettingsWindow, 400, 450, data['image_paths']['browse_button_image'], command=lambda: open_finder())
         # _place_button(SettingsWindow, 400, 450, data['image_paths']['browse_button_image'], command=lambda: print('browse button clicked'))
         _place_entry(SettingsWindow, 650, 160)
-        
