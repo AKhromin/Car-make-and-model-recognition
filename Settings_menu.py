@@ -1,5 +1,6 @@
 import tkinter as tk
 import json
+from tkinter import filedialog as fd
 
 with open('resources.json') as file:
     data = json.load(file)
@@ -11,6 +12,7 @@ class SettingsWindow:
     button_frames = {}
 
     def __init__(self, parent=None):
+        self.folder_path_entry = None
         SettingsWindow = tk.Toplevel(master=parent)
         SettingsWindow.title('Settings')
         SettingsWindow.geometry('1200x800')
@@ -40,28 +42,29 @@ class SettingsWindow:
             img_lbl.image = img
             img_lbl.pack()
 
-        folder_path_entry = tk.Entry(SettingsWindow, bd=10)
-        folder_path_entry.place(x=0, y=0)
+        def _place_entry(parent_frame, f_width, f_height):
+            frame = tk.Frame(parent_frame)
+            frame.place(x=f_width, y=f_height)
+
+            self.folder_path_entry = tk.Entry(frame, bd=100, width=35, borderwidth=1)
+            self.folder_path_entry.pack()
+            # folder_path_entry = tk.Entry(SettingsWindow, bd=10)
+
+        # folder_path_entry.place(x=0, y=0)
         # folder_path_entry.pack(side='top', fill='both', expand=1)
 
+        def open_finder():
+            fd.askopenfilename()
+
         def get_input():
-            input = folder_path_entry.get()
+            input = self.folder_path_entry.get()
             print(input)
 
         _place_image(SettingsWindow, 0, 0, data['image_paths']['background_image'])
         _place_image(SettingsWindow, 200, 110, data['image_paths']['folder_path_image'])
         _place_button(SettingsWindow, 400, 280, data['image_paths']['confirm_button_image'], command=lambda: get_input())
         # _place_button(SettingsWindow, 400, 280, data['image_paths']['confirm_button_image'], command=lambda: print('confirm button clicked'))
-        _place_button(SettingsWindow, 400, 450, data['image_paths']['browse_button_image'], command=lambda: print('browse button clicked'))
-
-
-        # _place_image(SettingsWindow, 50, 30, data['image_paths']['folder_path_image'])
-        # folder_path_entry = tk.Entry(SettingsWindow)
-        # folder_path_entry.pack()
-        #
-        # def get_input():
-        #     input = folder_path_entry.get()
-        #     print(input)
-        #
-        # button1 = tk.Button(SettingsWindow, text='Confirm', command=get_input)
-        # button1.pack(
+        _place_button(SettingsWindow, 400, 450, data['image_paths']['browse_button_image'], command=lambda: open_finder())
+        # _place_button(SettingsWindow, 400, 450, data['image_paths']['browse_button_image'], command=lambda: print('browse button clicked'))
+        _place_entry(SettingsWindow, 650, 160)
+        
