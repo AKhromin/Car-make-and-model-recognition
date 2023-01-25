@@ -57,7 +57,7 @@ class MainApplicationWindow(tk.Frame):
         def _place_label(parent_frame, f_width, f_height, path):
             frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
-            file_txt = ("Folder location set to:'{}'                  ".format(str(path)))
+            file_txt = (":'{}'                  ".format(str()))
             file_lbl = tk.Label(frame, text=file_txt)
             file_lbl.pack()
 
