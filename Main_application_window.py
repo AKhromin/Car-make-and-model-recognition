@@ -2,9 +2,13 @@ import tkinter as tk
 import json
 import Settings_menu
 import Main_menu
+from tkinter import filedialog as fd
+# from PIL import Image, ImageTK
 
 with open('resources.json') as file:
     data = json.load(file)
+
+image_file = ''
 
 
 class MainApplicationWindow(tk.Frame):
@@ -50,8 +54,21 @@ class MainApplicationWindow(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
+        def _place_label(parent_frame, f_width, f_height, path):
+            frame = tk.Frame(parent_frame)
+            frame.place(x=f_width, y=f_height)
+            file_txt = ("Folder location set to:'{}'                  ".format(str(path)))
+            file_lbl = tk.Label(frame, text=file_txt)
+            file_lbl.pack()
+
+        def open_finder():
+            image_file = fd.askopenfilename()
+            print(image_file)
+
+            _place_image(bg_frame, 30, 30, image_file)
+
         _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(Main_menu.MainMenu))
-        _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: print('upload image button clicked'))
+        _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: open_finder())
         _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: print('start recognition button clicked'))
         _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: print('save image button clicked'))
         _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'], command=_show_settings_window)
