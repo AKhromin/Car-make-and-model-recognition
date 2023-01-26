@@ -1,3 +1,5 @@
+# add more comments
+
 import tkinter as tk
 import json
 import Settings_menu
