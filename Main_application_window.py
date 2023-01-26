@@ -5,7 +5,7 @@ import json
 import Settings_menu
 import Main_menu
 from tkinter import filedialog as fd
-# from PIL import Image, ImageTK
+from PIL import Image, ImageTk
 
 with open('resources.json') as file:
     data = json.load(file)
@@ -56,6 +56,21 @@ class MainApplicationWindow(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
+        def _place_uploaded_image(parent_frame, f_width, f_height, path):
+            frame = tk.Frame(parent_frame)
+            frame.place(x=f_width, y=f_height)
+
+            image = Image.open(path)
+            # print(image.size)
+            new_image = image.resize((600, 400))
+            new_image.save('new_image.png')
+            # print(new_image.size)
+
+            img = tk.PhotoImage(master=parent, file='new_image.png')
+            img_lbl = tk.Label(frame, highlightthickness=0, borderwidth=0, image=img)
+            img_lbl.image = img
+            img_lbl.pack()
+
         def _place_label(parent_frame, f_width, f_height, path):
             frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
@@ -67,7 +82,7 @@ class MainApplicationWindow(tk.Frame):
             image_file = fd.askopenfilename()
             print(image_file)
 
-            _place_image(bg_frame, 30, 30, image_file)
+            _place_uploaded_image(bg_frame, 100, 100, image_file)
 
         _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(Main_menu.MainMenu))
         _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: open_finder())
