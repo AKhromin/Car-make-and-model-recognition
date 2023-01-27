@@ -5,11 +5,10 @@ from tkinter import filedialog as fd
 with open('resources.json') as file:
     data = json.load(file)
 
-folder_path = ''
-
 
 class SettingsWindow:
     button_frames = {}
+    folder_path = ''
 
     def __init__(self, parent=None):
         self.folder_path_entry = None
@@ -59,13 +58,13 @@ class SettingsWindow:
         def open_finder():
             folder_path = fd.askdirectory()
             print(folder_path)
-            _place_label(SettingsWindow, 300, 250, folder_path)
+            _place_label(SettingsWindow, 250, 250, folder_path)
 
         def get_input():
             input = self.folder_path_entry.get()
             folder_path = input
             print(folder_path)
-            _place_label(SettingsWindow, 300, 250, folder_path)
+            _place_label(SettingsWindow, 250, 250, folder_path)
 
         _place_image(SettingsWindow, 0, 0, data['image_paths']['background_image'])
         _place_image(SettingsWindow, 200, 110, data['image_paths']['folder_path_image'])

@@ -5,8 +5,10 @@ import json
 import Settings_menu
 import Main_menu
 from tkinter import filedialog as fd
+from tkinter import messagebox as mb
 from PIL import Image, ImageTk
 import os
+import pathlib
 
 with open('resources.json') as file:
     data = json.load(file)
@@ -74,7 +76,7 @@ class MainApplicationWindow(tk.Frame):
 
             os.remove('new_image.png')
 
-        def _place_label(parent_frame, f_width, f_height, path):
+        def _place_label(parent_frame, f_width, f_height):
             frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
             file_txt = (":'{}'                  ".format(str()))
@@ -87,10 +89,21 @@ class MainApplicationWindow(tk.Frame):
 
             _place_uploaded_image(bg_frame, 100, 100, image_file)
 
+        def save_image():
+            # Check whether there is a folder to save to
+            if Settings_menu.SettingsWindow.folder_path == '':
+                mb.showerror(title='Folder path error', message='There is no folder to save the images to configured in settings. \n '
+                                                                'Go to the settings menu to set the folder path ')
+            else:
+                filepath = Settings_menu.SettingsWindow.folder_path + 'BMW X5'
+                pathlib.Path(filepath).touch()
+                mb.showinfo(title='Saved image to folder path in settings')
+
+
         _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(Main_menu.MainMenu))
         _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: open_finder())
         _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: print('start recognition button clicked'))
-        _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: print('save image button clicked'))
+        _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: save_image())
         _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'], command=_show_settings_window)
 
         _place_image(bg_frame, 200, 32, data['image_paths']['main_application_title_image'])
