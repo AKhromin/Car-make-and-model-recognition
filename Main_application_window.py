@@ -6,7 +6,7 @@ import Settings_menu
 import Main_menu
 from tkinter import filedialog as fd
 from tkinter import messagebox as mb
-from PIL import Image, ImageTk
+from PIL import Image
 import os
 import pathlib
 
@@ -99,12 +99,15 @@ class MainApplicationWindow(tk.Frame):
                 pathlib.Path(filepath).touch()
                 mb.showinfo(title='Saved image to folder path in settings')
 
+        def start_recognition():
+            print('start recognition button clicked')
+
 
         _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(Main_menu.MainMenu))
         _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: open_finder())
-        _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: print('start recognition button clicked'))
+        _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: start_recognition())
         _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: save_image())
-        _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'], command=_show_settings_window)
+        _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'], command=lambda: _show_settings_window())
 
         _place_image(bg_frame, 200, 32, data['image_paths']['main_application_title_image'])
         _place_image(bg_frame, 75, 90, data['image_paths']['uploaded_image'])
