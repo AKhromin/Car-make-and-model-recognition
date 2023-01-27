@@ -6,6 +6,7 @@ import Settings_menu
 import Main_menu
 from tkinter import filedialog as fd
 from PIL import Image, ImageTk
+import os
 
 with open('resources.json') as file:
     data = json.load(file)
@@ -70,6 +71,8 @@ class MainApplicationWindow(tk.Frame):
             img_lbl = tk.Label(frame, highlightthickness=0, borderwidth=0, image=img)
             img_lbl.image = img
             img_lbl.pack()
+
+            os.remove('new_image.png')
 
         def _place_label(parent_frame, f_width, f_height, path):
             frame = tk.Frame(parent_frame)
