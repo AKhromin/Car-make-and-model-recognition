@@ -33,7 +33,7 @@ class RecognitionApplication(tk.Tk):
 
 
 if __name__ == "__main__":
-    testObj = RecognitionApplication()
-    testObj.geometry('1200x800')
-    testObj.title('Car recognition application')
-    testObj.mainloop()
+    mainObj = RecognitionApplication()
+    mainObj.geometry('1200x800')
+    mainObj.title('Car recognition application')
+    mainObj.mainloop()
