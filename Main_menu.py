@@ -13,7 +13,6 @@ class MainMenu(tk.Frame):
 
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        # print("Running constructor for MainMenu", MainMenu.__bases__[0].__name__)
         # Initialise the dictionary list of buttons, with None values
         self.button_frames['start_button'] = None
         self.button_frames['processed_images_button'] = None
@@ -31,6 +30,7 @@ class MainMenu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
 
+        # function needed to place a button within the frame passed as a parameter
         def _place_button(parent_frame, button_name, f_width, f_height, path, command):
             self.button_frames[button_name] = tk.Frame(parent_frame)
             self.button_frames[button_name].place(x=f_width, y=f_height)
@@ -42,6 +42,7 @@ class MainMenu(tk.Frame):
             img_btn = tk.Button(self.button_frames[button_name], image=img, borderwidth=0, command=command)
             img_btn.pack()
 
+        # function needed to place an image within the frame passed as a parameter
         def _place_image(parent_frame, f_width, f_height, path):
             frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
@@ -57,3 +58,7 @@ class MainMenu(tk.Frame):
         _place_button(bg_frame, 'exit_button', 750, 540, data['image_paths']['exit_button_image'], command=lambda: sys.exit())
 
         _place_image(bg_frame, 50, 30, data['image_paths']['main_menu_title_image'])
+
+
+
+# print("Running constructor for MainMenu", MainMenu.__bases__[0].__name__)
