@@ -1,12 +1,8 @@
 # Imports needed for handling configuration of user screens in tkinter and json files
 import tkinter as tk
-import json
 import sys
 import Settings_menu
 import Main_application_window
-
-with open('resources.json') as file:
-    data = json.load(file)
 
 
 class MainMenu(tk.Frame):
@@ -20,13 +16,10 @@ class MainMenu(tk.Frame):
         self.button_frames['settings_button'] = None
         self.button_frames['exit_button'] = None
 
-        def _show_settings_window():
-            Settings_menu.SettingsWindow()
-
         bg_frame = tk.Frame(self, width=1200, height=800)
         bg_frame.pack()
 
-        bg_img = tk.PhotoImage(master=parent, file=data['image_paths']['background_image'])
+        bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         bg_img_lbl = tk.Label(bg_frame, image=bg_img)
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
@@ -53,13 +46,27 @@ class MainMenu(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
-        _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
-        _place_button(bg_frame, 'processed_images_button', 750, 200, data['image_paths']['processed_images_button_image'], command=lambda: print('processed images button click'))
-        _place_button(bg_frame, 'settings_button', 750, 370, data['image_paths']['settings_button_image_mm'], command=_show_settings_window)
-        _place_button(bg_frame, 'exit_button', 750, 540, data['image_paths']['exit_button_image'], command=lambda: sys.exit())
-
-        _place_image(bg_frame, 50, 30, data['image_paths']['main_menu_title_image'])
+        # _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
+        # _place_button(bg_frame, 'processed_images_button', 750, 200, data['image_paths']['processed_images_button_image'], command=lambda: print('processed images button click'))
+        # _place_button(bg_frame, 'settings_button', 750, 370, data['image_paths']['settings_button_image_mm'], command=_show_settings_window)
+        # _place_button(bg_frame, 'exit_button', 750, 540, data['image_paths']['exit_button_image'], command=lambda: sys.exit())
+        #
+        # _place_image(bg_frame, 50, 30, data['image_paths']['main_menu_title_image'])
 
 
 
 # print("Running constructor for MainMenu", MainMenu.__bases__[0].__name__)
+
+# import json
+#
+# with open('resources.json') as file:
+#     data = json.load(file)
+#
+#
+# bg_img = tk.PhotoImage(master=parent, file=data['image_paths']['background_image'])
+# bg_img_lbl = tk.Label(bg_frame, image=bg_img)
+# bg_img_lbl.image = bg_img
+# bg_img_lbl.pack()
+
+        # def _show_settings_window():
+        #     Settings_menu.SettingsWindow()
