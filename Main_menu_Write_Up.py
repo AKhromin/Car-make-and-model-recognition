@@ -1,5 +1,6 @@
 # Imports needed for handling configuration of user screens in tkinter and json files
 import tkinter as tk
+import Main_application_window
 
 
 class MainMenu(tk.Frame):
@@ -7,6 +8,12 @@ class MainMenu(tk.Frame):
 
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
+
+        # Initialise the dictionary list of buttons, with None values
+        self.button_frames['start_button'] = None
+        self.button_frames['processed_images_button'] = None
+        self.button_frames['settings_button'] = None
+        self.button_frames['exit_button'] = None
 
         # background frame where all other button frames and image frames are placed in
         bg_frame = tk.Frame(self, width=1200, height=800)
@@ -23,6 +30,13 @@ class MainMenu(tk.Frame):
         title_img_lbl = tk.Label(bg_frame, image=title_img)
         title_img_lbl.image = title_img
         title_img_lbl.pack()
+
+        img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
+        img_lbl = tk.Label()
+        img_lbl.image = img
+        img_lbl.pack()
+        img_btn = tk.Button(bg_frame, image=img, command=print('start button clicked'))
+        img_btn.pack()
 
         # function needed to place a button within the frame passed as a parameter
         def _place_button(parent_frame, button_name, f_width, f_height, path, command):
@@ -45,6 +59,8 @@ class MainMenu(tk.Frame):
             img_lbl = tk.Label(frame, highlightthickness=0, borderwidth=0, image=img)
             img_lbl.image = img
             img_lbl.pack()
+
+        _place_image(bg_frame, 50, 40, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
 
         # _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
         # _place_button(bg_frame, 'processed_images_button', 750, 200, data['image_paths']['processed_images_button_image'], command=lambda: print('processed images button click'))
