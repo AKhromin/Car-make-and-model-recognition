@@ -1,8 +1,5 @@
 # Imports needed for handling configuration of user screens in tkinter and json files
 import tkinter as tk
-import sys
-import Settings_menu
-import Main_application_window
 
 
 class MainMenu(tk.Frame):
@@ -16,9 +13,11 @@ class MainMenu(tk.Frame):
         self.button_frames['settings_button'] = None
         self.button_frames['exit_button'] = None
 
+        # background frame where all other button frames and image frames are placed in
         bg_frame = tk.Frame(self, width=1200, height=800)
         bg_frame.pack()
 
+        # placing of the background image in the background frame
         bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
         bg_img_lbl = tk.Label(bg_frame, image=bg_img)
         bg_img_lbl.image = bg_img
@@ -54,6 +53,9 @@ class MainMenu(tk.Frame):
         # _place_image(bg_frame, 50, 30, data['image_paths']['main_menu_title_image'])
 
 
+import sys
+import Settings_menu
+import Main_application_window
 
 # print("Running constructor for MainMenu", MainMenu.__bases__[0].__name__)
 

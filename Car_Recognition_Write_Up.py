@@ -1,6 +1,6 @@
 # Imports needed for handling configuration of user screens in tkinter
 import tkinter as tk
-import Main_menu
+import Main_menu_Write_Up
 import Main_application_window
 
 
@@ -17,14 +17,14 @@ class RecognitionApplication(tk.Tk):
         container.grid_rowconfigure(0, weight=1)
         container.grid_columnconfigure(0, weight=1)
 
-        for F in (Main_menu.MainMenu, Main_application_window.MainApplicationWindow):
+        for F in (Main_menu_Write_Up.MainMenu, Main_application_window.MainApplicationWindow):
             # instantiation of all windows
             # print("Instantiating", F)
             self.frame = F(parent=container, controller=self)
             self.frames[F] = self.frame
             self.frame.grid(row=0, column=0, sticky="nsew")
 
-        self.show_frame(Main_menu.MainMenu)
+        self.show_frame(Main_menu_Write_Up.MainMenu)
 
     # function is called whenever a new frame needs to be shown
     def show_frame(self, cont):
