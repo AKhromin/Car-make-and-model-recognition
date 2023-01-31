@@ -7,11 +7,6 @@ class MainMenu(tk.Frame):
 
     def __init__(self, parent, controller):
         tk.Frame.__init__(self, parent)
-        # Initialise the dictionary list of buttons, with None values
-        self.button_frames['start_button'] = None
-        self.button_frames['processed_images_button'] = None
-        self.button_frames['settings_button'] = None
-        self.button_frames['exit_button'] = None
 
         # background frame where all other button frames and image frames are placed in
         bg_frame = tk.Frame(self, width=1200, height=800)
@@ -22,6 +17,12 @@ class MainMenu(tk.Frame):
         bg_img_lbl = tk.Label(bg_frame, image=bg_img)
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
+
+        # placing title image in correct location
+        title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
+        title_img_lbl = tk.Label(bg_frame, image=title_img)
+        title_img_lbl.image = title_img
+        title_img_lbl.pack()
 
         # function needed to place a button within the frame passed as a parameter
         def _place_button(parent_frame, button_name, f_width, f_height, path, command):
@@ -52,6 +53,11 @@ class MainMenu(tk.Frame):
         #
         # _place_image(bg_frame, 50, 30, data['image_paths']['main_menu_title_image'])
 
+# Initialise the dictionary list of buttons, with None values
+#         self.button_frames['start_button'] = None
+#         self.button_frames['processed_images_button'] = None
+#         self.button_frames['settings_button'] = None
+#         self.button_frames['exit_button'] = None
 
 import sys
 import Settings_menu
