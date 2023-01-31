@@ -25,12 +25,6 @@ class MainMenu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
 
-        # placing title image in correct location
-        title_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
-        title_img_lbl = tk.Label(bg_frame, image=title_img)
-        title_img_lbl.image = title_img
-        title_img_lbl.pack()
-
         img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
         img_lbl = tk.Label()
         img_lbl.image = img
@@ -60,6 +54,7 @@ class MainMenu(tk.Frame):
             img_lbl.image = img
             img_lbl.pack()
 
+        # placing title image in correct location
         _place_image(bg_frame, 50, 40, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
 
         # _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
