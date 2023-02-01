@@ -1,6 +1,10 @@
 # Imports needed for handling configuration of user screens in tkinter and json files
 import tkinter as tk
 import Main_application_window
+import json
+
+with open('resources.json') as file:
+    data = json.load(file)
 
 
 class MainMenu(tk.Frame):
@@ -51,14 +55,13 @@ class MainMenu(tk.Frame):
         _place_image(bg_frame, 50, 30, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
 
         # placing all buttons in correct locations
-        _place_button(bg_frame, 'start_button', 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png',
+        _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'],
                       command=lambda: print('start button clicked'))
-        _place_button(bg_frame, 'processed_images_button', 750, 200,
-                      'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png',
+        _place_button(bg_frame, 'processed_images_button', 750, 200, data['image_paths']['processed_images_button_image'],
                       command=lambda: print('processed images button clicked'))
-        _place_button(bg_frame, 'settings_button', 750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png',
+        _place_button(bg_frame, 'settings_button', 750, 370, data['image_paths']['settings_button_image_mm'],
                       command=lambda: print('settings button clicked'))
-        _place_button(bg_frame, 'exit_button', 750, 540, 'DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png',
+        _place_button(bg_frame, 'exit_button', 750, 540, data['image_paths']['exit_button_image'],
                       command=lambda: sys.exit())
 
         # _place_button(bg_frame, 'start_button', 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png',
