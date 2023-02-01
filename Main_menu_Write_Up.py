@@ -58,8 +58,12 @@ class MainMenu(tk.Frame):
         # placing title image in correct location
         _place_image(bg_frame, 50, 30, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
 
+        # placing all buttons in correct locations
         _place_button(bg_frame, 'start_button', 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png',
-                      command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
+                      command=lambda: print('start button clicked'))
+
+        # _place_button(bg_frame, 'start_button', 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png',
+        #               command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
 
         # _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
         # _place_button(bg_frame, 'processed_images_button', 750, 200, data['image_paths']['processed_images_button_image'], command=lambda: print('processed images button click'))
