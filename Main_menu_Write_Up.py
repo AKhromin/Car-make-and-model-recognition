@@ -24,7 +24,7 @@ class MainMenu(tk.Frame):
         bg_frame.pack()
 
         # placing of the background image in the background frame
-        bg_img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/3. Main menu background.png')
+        bg_img = tk.PhotoImage(master=parent, file=data['image_paths']['background_image'])
         bg_img_lbl = tk.Label(bg_frame, image=bg_img)
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
