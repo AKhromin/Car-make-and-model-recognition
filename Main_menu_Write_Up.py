@@ -26,7 +26,7 @@ class MainMenu(tk.Frame):
         bg_img_lbl.pack()
 
         img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-        img_lbl = tk.Label()
+        img_lbl = tk.Label(bg_frame)
         img_lbl.image = img
         img_lbl.pack()
         img_btn = tk.Button(bg_frame, image=img, command=print('start button clicked'))
