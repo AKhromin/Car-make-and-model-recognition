@@ -64,7 +64,7 @@ class MainMenu(tk.Frame):
         _place_button(bg_frame, 'processed_images_button', 750, 200, 'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png',
                       command=lambda: print('processed images button clicked'))
         _place_button(bg_frame, 'settings_button', 750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png',
-                      command=print('settings button clicked'))
+                      command=lambda: print('settings button clicked'))
         _place_button(bg_frame, 'exit_button', 750, 540, 'DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png',
                       command=lambda: sys.exit())
 
