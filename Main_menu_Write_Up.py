@@ -61,10 +61,16 @@ class MainMenu(tk.Frame):
         # placing all buttons in correct locations
         _place_button(bg_frame, 'start_button', 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png',
                       command=lambda: print('start button clicked'))
+        _place_button(bg_frame, 'processed_images_button', 750, 200, 'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png',
+                      command=lambda: print('processed images button clicked'))
+        _place_button(bg_frame, 'settings_button', 750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png',
+                      command=print('settings button clicked'))
+        _place_button(bg_frame, 'exit_button', 750, 540, 'DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png',
+                      command=lambda: sys.exit())
+
 
         # _place_button(bg_frame, 'start_button', 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png',
         #               command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
-
         # _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
         # _place_button(bg_frame, 'processed_images_button', 750, 200, data['image_paths']['processed_images_button_image'], command=lambda: print('processed images button click'))
         # _place_button(bg_frame, 'settings_button', 750, 370, data['image_paths']['settings_button_image_mm'], command=_show_settings_window)
