@@ -25,14 +25,6 @@ class MainMenu(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.pack()
 
-        # placing start image in background frame - checking if button works
-        # img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-        # img_lbl = tk.Label(bg_frame)
-        # img_lbl.image = img
-        # img_lbl.pack()
-        # img_btn = tk.Button(bg_frame, image=img, command=print('start button clicked'))
-        # img_btn.pack()
-
         # function needed to place a button within the frame passed as a parameter
         def _place_button(parent_frame, button_name, f_width, f_height, path, command):
             self.button_frames[button_name] = tk.Frame(parent_frame)
@@ -61,13 +53,13 @@ class MainMenu(tk.Frame):
         # placing all buttons in correct locations
         _place_button(bg_frame, 'start_button', 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png',
                       command=lambda: print('start button clicked'))
-        _place_button(bg_frame, 'processed_images_button', 750, 200, 'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png',
+        _place_button(bg_frame, 'processed_images_button', 750, 200,
+                      'DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png',
                       command=lambda: print('processed images button clicked'))
         _place_button(bg_frame, 'settings_button', 750, 370, 'DESIGN IMAGES/MAIN MENU/7. Settings (400 × 135px).png',
                       command=lambda: print('settings button clicked'))
         _place_button(bg_frame, 'exit_button', 750, 540, 'DESIGN IMAGES/MAIN MENU/8. Exit (400 x 135px).png',
                       command=lambda: sys.exit())
-
 
         # _place_button(bg_frame, 'start_button', 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png',
         #               command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
@@ -77,6 +69,7 @@ class MainMenu(tk.Frame):
         # _place_button(bg_frame, 'exit_button', 750, 540, data['image_paths']['exit_button_image'], command=lambda: sys.exit())
         #
         # _place_image(bg_frame, 50, 30, data['image_paths']['main_menu_title_image'])
+
 
 # Initialise the dictionary list of buttons, with None values
 #         self.button_frames['start_button'] = None
@@ -101,5 +94,5 @@ import Main_application_window
 # bg_img_lbl.image = bg_img
 # bg_img_lbl.pack()
 
-        # def _show_settings_window():
-        #     Settings_menu.SettingsWindow()
+# def _show_settings_window():
+#     Settings_menu.SettingsWindow()
