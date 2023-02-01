@@ -26,12 +26,12 @@ class MainMenu(tk.Frame):
         bg_img_lbl.pack()
 
         # placing start image in background frame - checking if button works
-        img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
-        img_lbl = tk.Label(bg_frame)
-        img_lbl.image = img
-        img_lbl.pack()
-        img_btn = tk.Button(bg_frame, image=img, command=print('start button clicked'))
-        img_btn.pack()
+        # img = tk.PhotoImage(master=parent, file='DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png')
+        # img_lbl = tk.Label(bg_frame)
+        # img_lbl.image = img
+        # img_lbl.pack()
+        # img_btn = tk.Button(bg_frame, image=img, command=print('start button clicked'))
+        # img_btn.pack()
 
         # function needed to place a button within the frame passed as a parameter
         def _place_button(parent_frame, button_name, f_width, f_height, path, command):
@@ -56,7 +56,10 @@ class MainMenu(tk.Frame):
             img_lbl.pack()
 
         # placing title image in correct location
-        _place_image(bg_frame, 50, 40, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
+        _place_image(bg_frame, 50, 30, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
+
+        _place_button(bg_frame, 'start_button', 750, 30, 'DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png',
+                      command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
 
         # _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'], command=lambda: controller.show_frame(Main_application_window.MainApplicationWindow))
         # _place_button(bg_frame, 'processed_images_button', 750, 200, data['image_paths']['processed_images_button_image'], command=lambda: print('processed images button click'))
