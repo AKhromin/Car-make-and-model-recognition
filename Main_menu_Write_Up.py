@@ -52,7 +52,7 @@ class MainMenu(tk.Frame):
             img_lbl.pack()
 
         # placing title image in correct location
-        _place_image(bg_frame, 50, 30, 'DESIGN IMAGES/MAIN MENU/TITLE (1200 × 800px).png')
+        _place_image(bg_frame, 50, 30, 'DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png')
 
         # placing all buttons in correct locations
         # _place_button(bg_frame, 'start_button', 750, 30, data['image_paths']['start_button_image'],
