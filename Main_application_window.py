@@ -92,6 +92,7 @@ class MainApplicationWindow(tk.Frame):
         def save_image():
             # Check whether there is a folder to save to
             if Settings_menu.SettingsWindow.folder_path == '':
+                print('path: {}'.format(Settings_menu.SettingsWindow.folder_path))
                 mb.showerror(title='Folder path error', message='There is no folder to save the images to configured in settings. \n '
                                                                 'Go to the settings menu to set the folder path ')
             else:

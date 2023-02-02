@@ -2,6 +2,8 @@ import tkinter as tk
 import json
 from tkinter import filedialog as fd
 
+global folder_path
+
 with open('resources.json') as file:
     data = json.load(file)
 

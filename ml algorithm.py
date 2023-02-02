@@ -17,15 +17,15 @@ import os
 import PIL.Image as Image
 from IPython.display import display
 
-for dirname, _, filenames in os.walk('~/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data/'):
-    for filename in filenames:
-        print(os.path.join(dirname, filename))
+# for dirname, _, filenames in os.walk('~/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data/'):
+#     for filename in filenames:
+#         print(os.path.join(dirname, filename))
 
 device = torch.device('cpu')
 
 print(device)
 
-dataset_dir = "~/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data/"
+# dataset_dir = "~/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data/"
 
 train_tfms = transforms.Compose([transforms.Resize((400, 400)), transforms.RandomHorizontalFlip(), transforms.RandomRotation(15), transforms.ToTensor(),
                                  transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])

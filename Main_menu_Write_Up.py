@@ -2,6 +2,7 @@
 import tkinter as tk
 import Main_application_window
 import json
+import sys
 
 with open('resources.json') as file:
     data = json.load(file)
