@@ -30,6 +30,9 @@ class MainApplicationWindow(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
+        label = tk.Label(bg_frame, text='Main application window')
+        label.place(x=40, y=40)
+
         # function needed to place a button within the frame passed as a parameter
         def _place_button(parent_frame, f_width, f_height, path, command):
             frame = tk.Frame(parent_frame)
@@ -97,17 +100,17 @@ class MainApplicationWindow(tk.Frame):
             print('start recognition button clicked')
 
 
-        _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(Main_menu_write_up.MainMenu))
-        _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: open_finder())
-        _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: start_recognition())
-        _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: save_image())
-        _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'], command=lambda: _show_settings_window())
-
-        _place_image(bg_frame, 200, 32, data['image_paths']['main_application_title_image'])
-        _place_image(bg_frame, 75, 90, data['image_paths']['uploaded_image'])
-        _place_image(bg_frame, 850, 100, data['image_paths']['output_image'])
-        _place_image(bg_frame, 850, 210, data['image_paths']['percentage_output_image'])
-        _place_image(bg_frame, 75, 625, data['image_paths']['instructions_image'])
+        # _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(Main_menu_write_up.MainMenu))
+        # _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: open_finder())
+        # _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: start_recognition())
+        # _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: save_image())
+        # _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'], command=lambda: _show_settings_window())
+        #
+        # _place_image(bg_frame, 200, 32, data['image_paths']['main_application_title_image'])
+        # _place_image(bg_frame, 75, 90, data['image_paths']['uploaded_image'])
+        # _place_image(bg_frame, 850, 100, data['image_paths']['output_image'])
+        # _place_image(bg_frame, 850, 210, data['image_paths']['percentage_output_image'])
+        # _place_image(bg_frame, 75, 625, data['image_paths']['instructions_image'])
 
 from tkinter import filedialog as fd
 from tkinter import messagebox as mb
