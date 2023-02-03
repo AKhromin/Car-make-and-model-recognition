@@ -3,7 +3,6 @@
 # Imports needed for switching between windows and allows use of json files
 import tkinter as tk
 import json
-import Settings_menu
 import Main_menu
 
 # Loads image paths into file
@@ -117,6 +116,8 @@ import os
 import pathlib
 
 image_file = ''
+
+import Settings_menu
 
 
 def _show_settings_window():
