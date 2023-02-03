@@ -31,6 +31,7 @@ class MainApplicationWindow(tk.Frame):
         bg_img_lbl.image = bg_img
         bg_img_lbl.place(x=0, y=0)
 
+        # function needed to place a button within the frame passed as a parameter
         def _place_button(parent_frame, f_width, f_height, path, command):
             frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
@@ -42,6 +43,7 @@ class MainApplicationWindow(tk.Frame):
             img_btn = tk.Button(frame, image=img, borderwidth=0, command=command)
             img_btn.pack()
 
+        # function needed to place an image within the frame passed as a parameter
         def _place_image(parent_frame, f_width, f_height, path):
             frame = tk.Frame(parent_frame)
             frame.place(x=f_width, y=f_height)
