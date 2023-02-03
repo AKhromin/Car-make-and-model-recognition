@@ -1,6 +1,7 @@
 {
   "image_paths": {
     "background_image": "DESIGN IMAGES/MAIN MENU/3. Main menu background.png",
+
     "main_menu_title_image": "DESIGN IMAGES/MAIN MENU/4. Title (600 × 200px).png",
     "start_button_image": "DESIGN IMAGES/MAIN MENU/5. Start (400 × 135px).png",
     "processed_images_button_image": "DESIGN IMAGES/MAIN MENU/6. Processed images (400 × 135px).png",
@@ -16,9 +17,7 @@
     "instructions_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/9. Instructions (640 x 100px).png",
     "save_button_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/10. Save image (300 × 90px).png",
     "settings_button_image_ma": "DESIGN IMAGES/MAIN APPLICATION WINDOW/11. Settings (300 × 90px).png",
-    "back_button_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Back (135 × 50px).png"
-  }
-}
+    "back_button_image": "DESIGN IMAGES/MAIN APPLICATION WINDOW/12. Back (135 × 50px).png",
 
     "folder_path_image": "DESIGN IMAGES/SETTINGS MENU/4. Folder Path (400 × 135px).png",
     "confirm_button_image": "DESIGN IMAGES/SETTINGS MENU/5. Confirm (400 × 135px).png",
