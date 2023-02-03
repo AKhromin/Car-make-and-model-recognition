@@ -1,19 +1,14 @@
 # add more comments
 
+# Imports needed for switching between windows and allows use of json files
 import tkinter as tk
 import json
 import Settings_menu
 import Main_menu
-from tkinter import filedialog as fd
-from tkinter import messagebox as mb
-from PIL import Image
-import os
-import pathlib
 
+# Loads image paths into file
 with open('resources.json') as file:
     data = json.load(file)
-
-image_file = ''
 
 
 class MainApplicationWindow(tk.Frame):
@@ -27,9 +22,6 @@ class MainApplicationWindow(tk.Frame):
         self.button_frames['start_recognition_button'] = None
         self.button_frames['save_image_button'] = None
         self.button_frames['settings_button'] = None
-
-        def _show_settings_window():
-            Settings_menu.SettingsWindow()
 
         bg_frame = tk.Frame(self, width=1200, height=800)
         bg_frame.pack()
@@ -115,3 +107,15 @@ class MainApplicationWindow(tk.Frame):
         _place_image(bg_frame, 850, 100, data['image_paths']['output_image'])
         _place_image(bg_frame, 850, 210, data['image_paths']['percentage_output_image'])
         _place_image(bg_frame, 75, 625, data['image_paths']['instructions_image'])
+
+from tkinter import filedialog as fd
+from tkinter import messagebox as mb
+from PIL import Image
+import os
+import pathlib
+
+image_file = ''
+
+
+def _show_settings_window():
+    Settings_menu.SettingsWindow()

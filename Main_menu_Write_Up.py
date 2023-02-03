@@ -4,6 +4,8 @@ import Main_application_window
 import json
 import sys
 
+
+# Loads image paths into file
 with open('resources.json') as file:
     data = json.load(file)
 
