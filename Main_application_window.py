@@ -93,8 +93,9 @@ class MainApplicationWindow(tk.Frame):
             # Check whether there is a folder to save to
             if Settings_menu.SettingsWindow.folder_path == '':
                 print('path: {}'.format(Settings_menu.SettingsWindow.folder_path))
-                mb.showerror(title='Folder path error', message='There is no folder to save the images to configured in settings. \n '
-                                                                'Go to the settings menu to set the folder path ')
+                mb.showerror(title='Folder path error',
+                             message='There is no folder to save the images to configured in settings. \n '
+                                     'Go to the settings menu to set the folder path ')
             else:
                 filepath = Settings_menu.SettingsWindow.folder_path + 'BMW X5'
                 pathlib.Path(filepath).touch()
@@ -103,12 +104,16 @@ class MainApplicationWindow(tk.Frame):
         def start_recognition():
             print('start recognition button clicked')
 
+        _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda:
+        controller.show_frame(Main_menu.MainMenu))
 
-        _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(Main_menu.MainMenu))
-        _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: open_finder())
-        _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: start_recognition())
+        _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'],
+                      command=lambda: open_finder())
+        _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'],
+                      command=lambda: start_recognition())
         _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: save_image())
-        _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'], command=lambda: _show_settings_window())
+        _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'],
+                      command=lambda: _show_settings_window())
 
         _place_image(bg_frame, 200, 32, data['image_paths']['main_application_title_image'])
         _place_image(bg_frame, 75, 90, data['image_paths']['uploaded_image'])
