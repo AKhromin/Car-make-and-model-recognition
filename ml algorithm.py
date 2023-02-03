@@ -25,7 +25,8 @@ device = torch.device('cpu')
 
 print(device)
 
-# dataset_dir = "~/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data/"
+# dataset_dir = "../input/dataset/car_data/car_data/"
+dataset_dir = '/Users/alexey/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data'
 
 train_tfms = transforms.Compose([transforms.Resize((400, 400)), transforms.RandomHorizontalFlip(), transforms.RandomRotation(15), transforms.ToTensor(),
                                  transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
@@ -123,6 +124,7 @@ def eval_model(model):
         test_acc))
     return test_acc
 
+
 model_ft = models.resnet34(pretrained=True)
 num_ftrs = model_ft.fc.in_features
 
@@ -149,6 +151,7 @@ axarr[1, 0].plot(test_accs)
 axarr[1, 0].set_title("Test acc")
 # tie the class indices to their names
 
+
 def find_classes(dir):
     classes = os.listdir(dir)
     classes.sort()
@@ -168,6 +171,7 @@ model_ft.eval()
 loader = transforms.Compose([transforms.Resize((400, 400)),
                                 transforms.ToTensor(),
                                 transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+
 image = Image.open(dataset_dir+"test/Mercedes-Benz C-Class Sedan 2012/01977.jpg")
 image = loader(image).float()
 image = torch.autograd.Variable(image, requires_grad=True)
