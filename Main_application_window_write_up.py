@@ -3,7 +3,7 @@
 # Imports needed for switching between windows and allows use of json files
 import tkinter as tk
 import json
-import Main_menu
+import Main_menu_write_up
 
 # Loads image paths into file
 with open('resources.json') as file:
@@ -97,7 +97,7 @@ class MainApplicationWindow(tk.Frame):
             print('start recognition button clicked')
 
 
-        _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(Main_menu.MainMenu))
+        _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'], command=lambda: controller.show_frame(Main_menu_write_up.MainMenu))
         _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: open_finder())
         _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: start_recognition())
         _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: save_image())
