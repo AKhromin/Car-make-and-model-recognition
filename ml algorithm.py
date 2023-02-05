@@ -1,57 +1,20 @@
-import numpy as np
-import pandas as pd
 import os
-import glob
-
 import matplotlib.pyplot as plt
-
+import numpy as np  # linear algebra
+import pandas as pd  # data processing, CSV file I/O (e.g. pd.read_csv)
 import torch
 import torch.nn as nn
 import torch.optim as optim
+
 import torchvision
 import torchvision.models as models
 import torchvision.transforms as transforms
 
 import time
-import os
 import PIL.Image as Image
 from IPython.display import display
 
-# for dirname, _, filenames in os.walk('~/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data/'):
-#     for filename in filenames:
-#         print(os.path.join(dirname, filename))
-
-device = torch.device('cpu')
-
-print(device)
-
-# dataset_dir = "../input/dataset/car_data/car_data/"
-dataset_dir = '/Users/alexey/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data'
-
-train_tfms = transforms.Compose([transforms.Resize((400, 400)), transforms.RandomHorizontalFlip(), transforms.RandomRotation(15), transforms.ToTensor(),
-                                 transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
-test_tfms = transforms.Compose([transforms.Resize((400, 400)), transforms.ToTensor(),
-                                transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
-
-dataset = torchvision.datasets.ImageFolder(root=dataset_dir+"train", transform = train_tfms)
-trainloader = torch.utils.data.DataLoader(dataset, batch_size = 32, shuffle=True, num_workers = 2)
-
-dataset2 = torchvision.datasets.ImageFolder(root=dataset_dir+"test", transform = test_tfms)
-testloader = torch.utils.data.DataLoader(dataset2, batch_size = 32, shuffle=False, num_workers = 2)
-
-listFolders = os.listdir(dataset_dir)
-
-classNames = []
-filePaths = []
-for folder in listFolders:
-    i = 0
-    for file in glob.glob(dataset_dir+"/"+folder+"/*.jpg"):
-        if(i == 5):
-            break
-        classNames.append(folder)
-        filePaths.append(file)
-        i = i+1
-
+import glob
 
 def train_model(model, criterion, optimizer, scheduler, n_epochs=5):
     losses = []
@@ -120,37 +83,11 @@ def eval_model(model):
             correct += (predicted == labels).sum().item()
 
     test_acc = 100.0 * correct / total
-    print('Accuracy of the network on the test images: %d %%' % (
-        test_acc))
+    print('Accuracy of the network on the test images: %d %%' % (test_acc))
     return test_acc
 
 
-model_ft = models.resnet34(pretrained=True)
-num_ftrs = model_ft.fc.in_features
-
-
-model_ft.fc = nn.Linear(num_ftrs, 196)
-model_ft = model_ft.to(device)
-
-
-criterion = nn.CrossEntropyLoss()
-optimizer = optim.SGD(model_ft.parameters(), lr=0.01, momentum=0.9)
-
-lrscheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='max', patience=3, threshold = 0.9)
-model_ft, training_losses, training_accs, test_accs = train_model(model_ft, criterion, optimizer, lrscheduler, n_epochs=10)
-
-# plot the stats
-
-f, axarr = plt.subplots(2,2, figsize = (12, 8))
-axarr[0, 0].plot(training_losses)
-axarr[0, 0].set_title("Training loss")
-axarr[0, 1].plot(training_accs)
-axarr[0, 1].set_title("Training acc")
-axarr[1, 0].plot(test_accs)
-
-axarr[1, 0].set_title("Test acc")
 # tie the class indices to their names
-
 
 def find_classes(dir):
     classes = os.listdir(dir)
@@ -158,29 +95,140 @@ def find_classes(dir):
     class_to_idx = {classes[i]: i for i in range(len(classes))}
     return classes, class_to_idx
 
-classes, c_to_idx = find_classes(dataset_dir+"train")
-# test the model on random images
-dataset_dir = "../input/stanford-car-dataset-by-classes-folder/car_data/car_data/"
-torch.save(model_ft,"/kaggle/working/model.h5")
 
-# switch the model to evaluation mode to make dropout and batch norm work in eval mode
-model_ft.eval()
-#model_ft.save('/kaggle/working/model_ft.h5')
+def main():
+    # check if 'working' folder has a trained model
+    # "./working/model.h5"
+    print(os.path.exists('./working/model.h5'))
+    dataset_dir = "./input/dataset/car_data/car_data/"
+    if not os.path.exists('./working/model.h5'):
+        # for dirname, _, filenames in os.walk('./input'):
+        #    for filename in filenames:
+        #        print(os.path.join(dirname, filename))
 
-# transforms for the input image
-loader = transforms.Compose([transforms.Resize((400, 400)),
-                                transforms.ToTensor(),
-                                transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+        global device
+        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        print(device)
+        # print(torch.cuda.get_device_name(device))
 
-image = Image.open(dataset_dir+"test/Mercedes-Benz C-Class Sedan 2012/01977.jpg")
-image = loader(image).float()
-image = torch.autograd.Variable(image, requires_grad=True)
-image = image.unsqueeze(0)
-image = image.cuda()
+        train_tfms = transforms.Compose([transforms.Resize((400, 400)),
+                                         transforms.RandomHorizontalFlip(),
+                                         transforms.RandomRotation(15),
+                                         transforms.ToTensor(),
+                                         transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+        test_tfms = transforms.Compose([transforms.Resize((400, 400)),
+                                        transforms.ToTensor(),
+                                        transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
 
-output = model_ft(image)
-conf, predicted = torch.max(output.data, 1)
+        dataset = torchvision.datasets.ImageFolder(root=dataset_dir + "train", transform=train_tfms)
+        global trainloader
+        trainloader = torch.utils.data.DataLoader(dataset, batch_size=32, shuffle=True, num_workers=2)
 
-# get the class name of the prediction
-display(Image.open(dataset_dir+"test/Mercedes-Benz C-Class Sedan 2012/01977.jpg"))
-print(classes[predicted.item()], "confidence: ", conf.item())
+        dataset2 = torchvision.datasets.ImageFolder(root=dataset_dir + "test", transform=test_tfms)
+        global testloader
+        testloader = torch.utils.data.DataLoader(dataset2, batch_size=32, shuffle=False, num_workers=2)
+
+        global model_ft
+        model_ft = models.resnet34(weights=True)
+        num_ftrs = model_ft.fc.in_features
+
+        model_ft.fc = nn.Linear(num_ftrs, 196)
+        model_ft = model_ft.to(device)
+
+        criterion = nn.CrossEntropyLoss()
+        optimizer = optim.SGD(model_ft.parameters(), lr=0.01, momentum=0.9)
+
+        lrscheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='max', patience=3, threshold=0.9)
+
+        model_ft, training_losses, training_accs, test_accs = train_model(model_ft, criterion, optimizer, lrscheduler,
+                                                                          n_epochs=10)
+
+        # plot the stats
+
+        f, axarr = plt.subplots(2, 2, figsize=(12, 8))
+        axarr[0, 0].plot(training_losses)
+        axarr[0, 0].set_title("Training loss")
+        axarr[0, 1].plot(training_accs)
+        axarr[0, 1].set_title("Training acc")
+        axarr[1, 0].plot(test_accs)
+
+        axarr[1, 0].set_title("Test acc")
+
+        classes, c_to_idx = find_classes(dataset_dir + "train")
+
+        # test the model on random images
+        dataset_dir = "./input/dataset/car_data/car_data/"
+        torch.save(model_ft, "./working/model.h5")
+
+    else:
+        # switch the model to evaluation mode to make dropout and batch norm work in eval mode
+        model_ft = torch.load('./working/model.h5')
+        model_ft.eval()
+        # model_ft.save('/kaggle/working/model_ft.h5')
+
+        # transforms for the input image
+        # Transforms are common image transformations available in the torchvision.transforms module
+        # Compose - Composes several transforms together
+        # ToTensor() - Convert a PIL Image or numpy. ndarray to tensor
+        # Normalize - Normalize a tensor image with mean and standard deviation.
+        loader = transforms.Compose([transforms.Resize((400, 400)),
+                                     transforms.ToTensor(),
+                                     transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+        image = Image.open(dataset_dir + "test/Mercedes-Benz C-Class Sedan 2012/01977.jpg")  # Opens PIL image
+        image = loader(image).float()
+        image = torch.autograd.Variable(image, requires_grad=True)
+        image = image.unsqueeze(0)
+        image = image.cuda()
+
+        output = model_ft(image)
+        conf, predicted = torch.max(output.data, 1)
+
+        classes, c_to_idx = find_classes(dataset_dir + "test")
+
+        # get the class name of the prediction
+        display(Image.open(dataset_dir + "test/Mercedes-Benz C-Class Sedan 2012/01977.jpg"))
+        print(classes[predicted.item()], "confidence: ", conf.item())
+
+        dataset_dir = "./input/dataset/car_data/car_data/test"
+
+        listFolders = os.listdir(dataset_dir)
+
+        # classNames = []
+        # filePaths = []
+        # for folder in listFolders:
+        #    i = 0
+        #    for file in glob.glob(dataset_dir + "/" + folder + "/*.jpg"):
+        #        if (i == 5):
+        #            break
+        #        classNames.append(folder)
+        #        filePaths.append(file)
+        #        i = i + 1
+
+        # count = 0
+        # for imgPath in filePaths:
+        #    # transforms for the input image
+        #    try:
+        #        loader = transforms.Compose([transforms.Resize((400, 400)),
+        #                                     transforms.ToTensor(),
+        #                                     transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+        #        image = Image.open(imgPath)
+        #        if (image is None):
+        #            continue
+        #        image = loader(image).float()
+        #        image = torch.autograd.Variable(image, requires_grad=True)
+        #        image = image.unsqueeze(0)
+        #        image = image.cuda()
+        #        output = model_ft(image)
+        #        conf, predicted = torch.max(output.data, 1)
+        #        #display(Image.open(imgPath))
+        #        print(classes[predicted.item()], "confidence: ", conf.item())
+        #        count += 1
+        #        if count >= 10:
+        #            break
+        #    except:
+        #        print("Error")
+
+
+if __name__ == '__main__':
+    main()
+    
