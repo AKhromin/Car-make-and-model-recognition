@@ -16,7 +16,7 @@ from IPython.display import display
 
 import glob
 
-def train_model(model, criterion, optimizer, scheduler, n_epochs=5):
+def train_model(model, criterion, optimizer, scheduler, n_epochs=10):
     losses = []
     accuracies = []
     test_accuracies = []
@@ -101,11 +101,17 @@ def main():
 
     # check if the './working' folder has a trained model
     # if not, then train the model. Otherwise, test the trained model
+
+    # check if 'working' folder has a trained model
+    # "./working/model.h5"
+    print(os.path.exists('./working/model.h5'))
+    dataset_dir = "~/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data/train"
     if not os.path.exists('./working/model.h5'):
 
         # check if CUDA-enabled GPU device is available, and pass "cuda" to torch.device
         # otherwise, pass "cpu"
         # this will tell the program to run model training on a GPU device if available
+        global device
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
         # transformations to be applied to training car images
