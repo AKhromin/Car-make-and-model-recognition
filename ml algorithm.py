@@ -16,7 +16,7 @@ from IPython.display import display
 
 import glob
 
-def train_model(model, criterion, optimizer, scheduler, n_epochs=5):
+def train_model(model, criterion, optimizer, scheduler, n_epochs=10):
     losses = []
     accuracies = []
     test_accuracies = []
@@ -100,7 +100,7 @@ def main():
     # check if 'working' folder has a trained model
     # "./working/model.h5"
     print(os.path.exists('./working/model.h5'))
-    dataset_dir = "./input/dataset/car_data/car_data/"
+    dataset_dir = "~/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data/train"
     if not os.path.exists('./working/model.h5'):
         # for dirname, _, filenames in os.walk('./input'):
         #    for filename in filenames:
