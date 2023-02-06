@@ -1,5 +1,5 @@
-import os
-import matplotlib.pyplot as plt
+import os                           # For reading and writing files at OS level
+import matplotlib.pyplot as plt     # To plot model training stats
 import numpy as np  # linear algebra
 import pandas as pd  # data processing, CSV file I/O (e.g. pd.read_csv)
 import torch
@@ -8,10 +8,10 @@ import torch.optim as optim
 
 import torchvision
 import torchvision.models as models
-import torchvision.transforms as transforms
+import torchvision.transforms as transforms     # image transformations
 
 import time
-import PIL.Image as Image
+import PIL.Image as Image           # To work with images
 from IPython.display import display
 
 import glob
@@ -27,7 +27,7 @@ def train_model(model, criterion, optimizer, scheduler, n_epochs=5):
         running_loss = 0.0
         running_correct = 0.0
         for i, data in enumerate(trainloader, 0):
-            # get the inputs and assign them to cuda
+            # get the inputs and assign them to PyTorch device
             inputs, labels = data
             # inputs = inputs.to(device).half() # uncomment for half precision model
             inputs = inputs.to(device)
@@ -97,36 +97,40 @@ def find_classes(dir):
 
 
 def main():
-    # check if 'working' folder has a trained model
-    # "./working/model.h5"
-    print(os.path.exists('./working/model.h5'))
-    dataset_dir = "./input/dataset/car_data/car_data/"
+    dataset_dir = "./input/dataset/car_data/car_data/"    # I have the Stanford car dataset for model training in this folder
+
+    # check if the './working' folder has a trained model
+    # if not, then train the model. Otherwise, test the trained model
     if not os.path.exists('./working/model.h5'):
-        # for dirname, _, filenames in os.walk('./input'):
-        #    for filename in filenames:
-        #        print(os.path.join(dirname, filename))
 
-        global device
-        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-        print(device)
-        # print(torch.cuda.get_device_name(device))
+        # check if CUDA-enabled GPU device is available, and pass "cuda" to torch.device
+        # otherwise, pass "cpu"
+        # this will tell the program to run model training on a GPU device if available
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-        train_tfms = transforms.Compose([transforms.Resize((400, 400)),
-                                         transforms.RandomHorizontalFlip(),
-                                         transforms.RandomRotation(15),
-                                         transforms.ToTensor(),
-                                         transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
-        test_tfms = transforms.Compose([transforms.Resize((400, 400)),
-                                        transforms.ToTensor(),
-                                        transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
-
-        dataset = torchvision.datasets.ImageFolder(root=dataset_dir + "train", transform=train_tfms)
+        # transformations to be applied to training car images
+        train_data_transformations = transforms.Compose([
+                            transforms.Resize((400, 400)),  # resizing the image to 400 x 400 pixels
+                            transforms.RandomRotation(10),  # randomly rotating the image by an angle b/w -10 to 10 degrees
+                            transforms.RandomHorizontalFlip(), # randomly flip an image horizontally
+                            transforms.ToTensor(), # converting the image from a PIL image to a tensor
+                            transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
+                            ])
+        training_dataset = torchvision.datasets.ImageFolder(root=dataset_dir + "train",
+                                                            transform=train_data_transformations)
         global trainloader
-        trainloader = torch.utils.data.DataLoader(dataset, batch_size=32, shuffle=True, num_workers=2)
+        trainloader = torch.utils.data.DataLoader(training_dataset, batch_size=32, shuffle=True, num_workers=2)
 
-        dataset2 = torchvision.datasets.ImageFolder(root=dataset_dir + "test", transform=test_tfms)
+        # transformations to be applied to testing car images
+        test_data_transformations = transforms.Compose([
+                            transforms.Resize((400, 400)),
+                            transforms.ToTensor(),
+                            transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))])
+
+
+        test_dataset = torchvision.datasets.ImageFolder(root=dataset_dir + "test", transform=test_data_transformations)
         global testloader
-        testloader = torch.utils.data.DataLoader(dataset2, batch_size=32, shuffle=False, num_workers=2)
+        testloader = torch.utils.data.DataLoader(test_dataset, batch_size=32, shuffle=False, num_workers=2)
 
         global model_ft
         model_ft = models.resnet34(weights=True)
@@ -144,7 +148,6 @@ def main():
                                                                           n_epochs=10)
 
         # plot the stats
-
         f, axarr = plt.subplots(2, 2, figsize=(12, 8))
         axarr[0, 0].plot(training_losses)
         axarr[0, 0].set_title("Training loss")
@@ -160,7 +163,7 @@ def main():
         dataset_dir = "./input/dataset/car_data/car_data/"
         torch.save(model_ft, "./working/model.h5")
 
-    else:
+    else:       # test the trained model (located in the './working' folder)
         # switch the model to evaluation mode to make dropout and batch norm work in eval mode
         model_ft = torch.load('./working/model.h5')
         model_ft.eval()
