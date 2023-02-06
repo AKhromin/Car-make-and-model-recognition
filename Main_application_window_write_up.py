@@ -108,16 +108,19 @@ class MainApplicationWindow(tk.Frame):
         _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'],
                       command=lambda: print('settings button clicked'))
 
+        _place_image(bg_frame, 200, 32, data['image_paths']['main_application_title_image'])
+        _place_image(bg_frame, 75, 90, data['image_paths']['uploaded_image'])
+        _place_image(bg_frame, 850, 100, data['image_paths']['output_image'])
+        _place_image(bg_frame, 850, 210, data['image_paths']['percentage_output_image'])
+        _place_image(bg_frame, 75, 625, data['image_paths']['instructions_image'])
+
+
         # _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'], command=lambda: open_finder())
         # _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'], command=lambda: start_recognition())
         # _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'], command=lambda: save_image())
         # _place_button(bg_frame, 849, 625, data['image_paths']['settings_button_image_ma'], command=lambda: _show_settings_window())
         #
-        # _place_image(bg_frame, 200, 32, data['image_paths']['main_application_title_image'])
-        # _place_image(bg_frame, 75, 90, data['image_paths']['uploaded_image'])
-        # _place_image(bg_frame, 850, 100, data['image_paths']['output_image'])
-        # _place_image(bg_frame, 850, 210, data['image_paths']['percentage_output_image'])
-        # _place_image(bg_frame, 75, 625, data['image_paths']['instructions_image'])
+
 
 
 from tkinter import filedialog as fd
