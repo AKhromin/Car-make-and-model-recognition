@@ -4,6 +4,7 @@
 import tkinter as tk
 import json
 import Main_menu_write_up
+from tkinter import filedialog as fd
 
 # Loads image paths into file
 with open('resources.json') as file:
@@ -77,6 +78,7 @@ class MainApplicationWindow(tk.Frame):
             file_lbl.pack()
 
         def open_finder():
+            # function used to open the file explorer of the OS and get the file path of the image the user chooses
             image_file = fd.askopenfilename()
             print(image_file)
 
@@ -100,7 +102,7 @@ class MainApplicationWindow(tk.Frame):
         _place_button(bg_frame, 30, 30, data['image_paths']['back_button_image'],
                       command=lambda: controller.show_frame(Main_menu_write_up.MainMenu))
         _place_button(bg_frame, 75, 520, data['image_paths']['upload_image_button_image'],
-                      command=lambda: print('upload image button clicked'))
+                      command=lambda: open_finder())
         _place_button(bg_frame, 410, 520, data['image_paths']['start_recognition_button_image'],
                       command=lambda: print('start recognition button clicked'))
         _place_button(bg_frame, 849, 520, data['image_paths']['save_button_image'],
