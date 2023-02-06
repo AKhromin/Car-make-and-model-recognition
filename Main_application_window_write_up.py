@@ -58,10 +58,10 @@ class MainApplicationWindow(tk.Frame):
             frame.place(x=f_width, y=f_height)
 
             image = Image.open(path)
-            # print(image.size)
+            print(image.size)
             new_image = image.resize((600, 400))
             new_image.save('new_image.png')
-            # print(new_image.size)
+            print(new_image.size)
 
             img = tk.PhotoImage(master=parent, file='new_image.png')
             img_lbl = tk.Label(frame, highlightthickness=0, borderwidth=0, image=img)
@@ -125,13 +125,13 @@ class MainApplicationWindow(tk.Frame):
 
 
 
-from tkinter import filedialog as fd
+# from tkinter import filedialog as fd
 from tkinter import messagebox as mb
 from PIL import Image
 import os
 import pathlib
 
-image_file = ''
+# image_file = ''
 
 import Settings_menu
 
