@@ -16,7 +16,7 @@ from IPython.display import display
 
 import glob
 
-def train_model(model, criterion, optimizer, scheduler, n_epochs=10):
+def model_training(model, criterion, optimizer, scheduler, n_epochs=10):
     losses = []
     accuracies = []
     test_accuracies = []
@@ -76,7 +76,7 @@ def eval_model(model):
             images = images.to(device)
             labels = labels.to(device)
 
-            outputs = model_ft(images)
+            outputs = car_recognition_model(images)
             _, predicted = torch.max(outputs.data, 1)
 
             total += labels.size(0)
@@ -97,15 +97,14 @@ def find_classes(dir):
 
 
 def main():
-    dataset_dir = "./input/dataset/car_data/car_data/"    # I have the Stanford car dataset for model training in this folder
+    dataset_path = "./input/dataset/car_data/car_data/"    # I have the Stanford car dataset for model training in this folder
 
     # check if the './working' folder has a trained model
     # if not, then train the model. Otherwise, test the trained model
 
     # check if 'working' folder has a trained model
     # "./working/model.h5"
-    print(os.path.exists('./working/model.h5'))
-    dataset_dir = "~/Documents/Computing U6/DATA SCIENCE PROJECT/Kaggle Car Recognition/input/dataset/car_data/car_data/train"
+    # print(os.path.exists('./working/model.h5'))
     if not os.path.exists('./working/model.h5'):
 
         # check if CUDA-enabled GPU device is available, and pass "cuda" to torch.device
@@ -114,44 +113,73 @@ def main():
         global device
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+        # ------ PREPARE AND LOAD TRAIN DATA ---------
         # transformations to be applied to training car images
         train_data_transformations = transforms.Compose([
                             transforms.Resize((400, 400)),  # resizing the image to 400 x 400 pixels
                             transforms.RandomRotation(10),  # randomly rotating the image by an angle b/w -10 to 10 degrees
                             transforms.RandomHorizontalFlip(), # randomly flip an image horizontally
                             transforms.ToTensor(), # converting the image from a PIL image to a tensor
+                            # normalise using ImageNet mean and standard deviation
                             transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
                             ])
-        training_dataset = torchvision.datasets.ImageFolder(root=dataset_dir + "train",
-                                                            transform=train_data_transformations)
-        global trainloader
-        trainloader = torch.utils.data.DataLoader(training_dataset, batch_size=32, shuffle=True, num_workers=2)
 
+        # create the image loader from the folder with training images
+        training_dataset = torchvision.datasets.ImageFolder(root=dataset_path + "train",
+                                                            transform=train_data_transformations)
+
+        global trainloader
+        # create an iterable data loader for training images to iterate on in model_training() function
+        trainloader = torch.utils.data.DataLoader(training_dataset, batch_size=32, shuffle=True, num_workers=2)
+        # ~~~~~~~~ END LOADING TRAIN DATA ~~~~~~~~~~~
+
+        # ------ PREPARE AND LOAD TEST DATA ---------
         # transformations to be applied to testing car images
         test_data_transformations = transforms.Compose([
-                            transforms.Resize((400, 400)),
-                            transforms.ToTensor(),
+                            transforms.Resize((400, 400)),  # resizing the image to 400 x 400 pixels
+                            transforms.ToTensor(),          # converting the image from a PIL image to a tensor
+                            # normalise using ImageNet mean and standard deviation
                             transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))])
 
+        # create the image loader from the folder with test images
+        test_dataset = torchvision.datasets.ImageFolder(root=dataset_path + "test", transform=test_data_transformations)
 
-        test_dataset = torchvision.datasets.ImageFolder(root=dataset_dir + "test", transform=test_data_transformations)
         global testloader
+        # create an iterable data loader for test images to iterate on in model_training() function
         testloader = torch.utils.data.DataLoader(test_dataset, batch_size=32, shuffle=False, num_workers=2)
+        # ~~~~~~~~ END LOADING TEST DATA ~~~~~~~~
 
-        global model_ft
-        model_ft = models.resnet34(weights=True)
-        num_ftrs = model_ft.fc.in_features
 
-        model_ft.fc = nn.Linear(num_ftrs, 196)
-        model_ft = model_ft.to(device)
+        # instantiate ResNet-34 CNN model
+        global car_recognition_model
+        car_recognition_model = models.resnet34(weights=True)
 
-        criterion = nn.CrossEntropyLoss()
-        optimizer = optim.SGD(model_ft.parameters(), lr=0.01, momentum=0.9)
+        # get the number of input features to the final fully connected layer of the pre-trained model
+        input_features_count = car_recognition_model.fc.in_features
+
+        # replace the final fully connected layer with a linear layer
+        car_recognition_model.fc = nn.Linear(input_features_count, 196)
+
+        # move to model to a detected device: either CPU (default) or GPU, if available
+        car_recognition_model = car_recognition_model.to(device)
+
+        # define the loss function - CrossEntropyLoss() is commonly used for image classification
+        loss_function = nn.CrossEntropyLoss()
+
+        # define the optimiser - Stochastic Gradient Descent (SGD)
+        # learning rate (lr) = 0.01
+        # momentum = 0.9
+        optimiser = optim.SGD(car_recognition_model.parameters(), lr=0.01, momentum=0.9)
 
         lrscheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='max', patience=3, threshold=0.9)
 
-        model_ft, training_losses, training_accs, test_accs = train_model(model_ft, criterion, optimizer, lrscheduler,
-                                                                          n_epochs=10)
+        # TRAIN THE MODEL on Stanford Car Dataset
+        car_recognition_model, training_losses, training_accs, test_accs = model_training(
+                                                                            car_recognition_model,
+                                                                            loss_function,
+                                                                            optimiser,
+                                                                            lrscheduler,
+                                                                            n_epochs=10)
 
         # plot the stats
         f, axarr = plt.subplots(2, 2, figsize=(12, 8))
@@ -167,13 +195,13 @@ def main():
 
         # test the model on random images
         dataset_dir = "./input/dataset/car_data/car_data/"
-        torch.save(model_ft, "./working/model.h5")
+        torch.save(car_recognition_model, "./working/model.h5")
 
     else:       # test the trained model (located in the './working' folder)
         # switch the model to evaluation mode to make dropout and batch norm work in eval mode
-        model_ft = torch.load('./working/model.h5')
-        model_ft.eval()
-        # model_ft.save('/kaggle/working/model_ft.h5')
+        car_recognition_model = torch.load('./working/model.h5')
+        car_recognition_model.eval()
+        # car_recognition_modelcar_recognition_model.save('/kaggle/working/car_recognition_model.h5')
 
         # transforms for the input image
         # Transforms are common image transformations available in the torchvision.transforms module
@@ -189,7 +217,7 @@ def main():
         image = image.unsqueeze(0)
         image = image.cuda()
 
-        output = model_ft(image)
+        output = car_recognition_model(image)
         conf, predicted = torch.max(output.data, 1)
 
         classes, c_to_idx = find_classes(dataset_dir + "test")
@@ -227,7 +255,7 @@ def main():
         #        image = torch.autograd.Variable(image, requires_grad=True)
         #        image = image.unsqueeze(0)
         #        image = image.cuda()
-        #        output = model_ft(image)
+        #        output = car_recognition_model(image)
         #        conf, predicted = torch.max(output.data, 1)
         #        #display(Image.open(imgPath))
         #        print(classes[predicted.item()], "confidence: ", conf.item())
