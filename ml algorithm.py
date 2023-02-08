@@ -16,14 +16,16 @@ from IPython.display import display
 
 import glob
 
-def model_training(model, criterion, optimizer, scheduler, n_epochs=10):
-    losses = []
-    accuracies = []
-    test_accuracies = []
-    # set the model to train mode initially
+def model_training(model, loss_func, optimiser, scheduler, n_epochs=10):
+    # initialise lists to store losses, and accuracy values for training and testing epochs
+    losses, train_accuracies, test_accuracies = [], [], []
+
+    # set the model to train mode
     model.train()
     for epoch in range(n_epochs):
-        since = time.time()
+
+        # get the current time
+        current_time = time.time()
         running_loss = 0.0
         running_correct = 0.0
         for i, data in enumerate(trainloader, 0):
@@ -32,26 +34,26 @@ def model_training(model, criterion, optimizer, scheduler, n_epochs=10):
             # inputs = inputs.to(device).half() # uncomment for half precision model
             inputs = inputs.to(device)
             labels = labels.to(device)
-            optimizer.zero_grad()
+            optimiser.zero_grad()
 
             # forward + backward + optimize
             outputs = model(inputs)
             _, predicted = torch.max(outputs.data, 1)
-            loss = criterion(outputs, labels)
+            loss = loss_func(outputs, labels)
             loss.backward()
-            optimizer.step()
+            optimiser.step()
 
             # calculate the loss/acc later
             running_loss += loss.item()
             running_correct += (labels == predicted).sum().item()
 
-        epoch_duration = time.time() - since
+        epoch_duration = time.time() - current_time
         epoch_loss = running_loss / len(trainloader)
         epoch_acc = 100 / 32 * running_correct / len(trainloader)
-        print("Epoch %s, duration: %d s, loss: %.4f, acc: %.4f" % (epoch + 1, epoch_duration, epoch_loss, epoch_acc))
+        print("Epoch %s, duration: %d sec, loss: %.4f, accuracy: %.4f" % (epoch + 1, epoch_duration, epoch_loss, epoch_acc))
 
         losses.append(epoch_loss)
-        accuracies.append(epoch_acc)
+        train_accuracies.append(epoch_acc)
 
         # switch the model to eval mode to evaluate on test data
         model.eval()
@@ -61,9 +63,9 @@ def model_training(model, criterion, optimizer, scheduler, n_epochs=10):
         # re-set the model to train mode after validating
         model.train()
         scheduler.step(test_acc)
-        since = time.time()
+        current_time = time.time()
     print('Finished Training')
-    return model, losses, accuracies, test_accuracies
+    return model, losses, train_accuracies, test_accuracies
 
 
 def eval_model(model):
@@ -113,7 +115,7 @@ def main():
         global device
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-        # ------ PREPARE AND LOAD TRAIN DATA ---------
+        # ------ TRAIN DATA TRANSFORMS AND LOADER ---------
         # transformations to be applied to training car images
         train_data_transformations = transforms.Compose([
                             transforms.Resize((400, 400)),  # resizing the image to 400 x 400 pixels
@@ -131,9 +133,9 @@ def main():
         global trainloader
         # create an iterable data loader for training images to iterate on in model_training() function
         trainloader = torch.utils.data.DataLoader(training_dataset, batch_size=32, shuffle=True, num_workers=2)
-        # ~~~~~~~~ END LOADING TRAIN DATA ~~~~~~~~~~~
+        # ~~~~~~~~ END TRAIN DATA PREPARATION ~~~~~~~~~~~
 
-        # ------ PREPARE AND LOAD TEST DATA ---------
+        # ------ TEST DATA TRANSFORMS AND LOADER ---------
         # transformations to be applied to testing car images
         test_data_transformations = transforms.Compose([
                             transforms.Resize((400, 400)),  # resizing the image to 400 x 400 pixels
@@ -147,7 +149,7 @@ def main():
         global testloader
         # create an iterable data loader for test images to iterate on in model_training() function
         testloader = torch.utils.data.DataLoader(test_dataset, batch_size=32, shuffle=False, num_workers=2)
-        # ~~~~~~~~ END LOADING TEST DATA ~~~~~~~~
+        # ~~~~~~~~ END TEST DATA PREPARATION ~~~~~~~~
 
 
         # instantiate ResNet-34 CNN model
@@ -171,14 +173,18 @@ def main():
         # momentum = 0.9
         optimiser = optim.SGD(car_recognition_model.parameters(), lr=0.01, momentum=0.9)
 
-        lrscheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='max', patience=3, threshold=0.9)
+        # define learning rate scheduler
+        # passing the optimiser from the previous line
+        # mode='max' - reduce the learning rate when the quantity monitored has stopped increasing
+        # threshold = value for the quantity monitored, beyond which the learning rate will be reduced
+        learning_rate_scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimiser, mode='max', patience=3, threshold=0.9)
 
         # TRAIN THE MODEL on Stanford Car Dataset
-        car_recognition_model, training_losses, training_accs, test_accs = model_training(
+        car_recognition_model, training_losses, training_accuracies, test_accuracies = model_training(
                                                                             car_recognition_model,
                                                                             loss_function,
                                                                             optimiser,
-                                                                            lrscheduler,
+                                                                            learning_rate_scheduler,
                                                                             n_epochs=10)
 
         # plot the stats
