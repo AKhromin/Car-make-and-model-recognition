@@ -88,7 +88,7 @@ def model_training(model, loss_function, optimiser, scheduler, epochs=10):
         test_accuracy = evaluate_model(model)
         test_accuracies.append(test_accuracy)
 
-        # re-set the model to train mode after validating
+        # re-set the model to train mode after evaluating
         model.train()
         scheduler.step(test_accuracy)
 
