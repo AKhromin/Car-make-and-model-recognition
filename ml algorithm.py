@@ -1,3 +1,4 @@
+from cProfile import label
 import os                           # For reading and writing files at OS level
 import matplotlib.pyplot as plt     # To plot model training stats
 import numpy as np  # linear algebra
@@ -33,6 +34,8 @@ def model_training(model, loss_function, optimiser, scheduler, epochs=10):
 
     model.train() # set the model to train mode
 
+    print("Len: {}".format( len(trainloader)))
+
     for epoch in range(epochs):     # run 'epochs' number of epochs
 
         # get the current time to get stats how long the training takes per epoch
@@ -43,11 +46,13 @@ def model_training(model, loss_function, optimiser, scheduler, epochs=10):
 
         running_correct = 0.0
 
+        print ("Starting epoch: {}".format(epoch))
         # iterate over the training loading object 'trainloader'
-        for i, data in enumerate(trainloader, 0):
+        for i, train_data in enumerate(trainloader, 0):
 
-            # get the inputs and labels
-            inputs, labels = data
+            # get the inputs (images) and labels (car make and model - from the parent folder)
+            inputs, labels = train_data
+            print("Train labels: {}".format(labels))
 
             # and assign them to PyTorch device
             inputs = inputs.to(device)
@@ -57,26 +62,33 @@ def model_training(model, loss_function, optimiser, scheduler, epochs=10):
 
             outputs = model(inputs)         # run the model on current inputs
 
-            predicted = torch.max(outputs.data, 1)[1]
+            conf, predicted = torch.max(outputs.data, 1)
 
+            # print("Output data: {}, size: {}".format(outputs.data, outputs.data.size()))
+           
+            print("Predicted index: {}".format(predicted))
+            print("Confidence: {}".format(conf))
             # calculate the current loss/cost using the loss function passed as a parameter
             # labels are "folder names" within the 'trainloader' object
             loss = loss_function(outputs, labels)
 
-            # update parameters
-            optimiser.zero_grad()
-            loss.backward()
-            optimiser.step()
+            optimiser.zero_grad()   # set the gradients to zero before starting backpropragation
+            loss.backward()         # calculate gradients
+            optimiser.step()        # update parameters
 
-            # calculate the loss/acc later
+            # calculate the loss/accuracies later
             running_loss += loss.item()
+            # print("loss: {}, loss item: {}".format(loss, loss.item()))
+            # print("Running loss: {}".format(running_loss))
+            print("Labels=Predicted: {}".format((labels == predicted)))
             running_correct += (labels == predicted).sum().item()
+            print("Batch: {}, Running correct: {}".format(i, running_correct))
 
         epoch_duration = time.time() - start_time   # calculate the time it took for this epoch to run
 
-        epoch_loss = running_loss / len(trainloader)
+        epoch_loss = running_loss / len(trainloader)            # len(trainloader) = total number of batches
         epoch_accuracy = 100 / 32 * running_correct / len(trainloader)
-        print("Epoch %s, Duration: %.2f minutes, Loss: %.4f, Accuracy: %.4f" % (epoch + 1, epoch_duration/60, epoch_loss, epoch_accuracy))
+        print("Epoch %s, Duration: %.2f minutes, Loss: %.4f, Accuracy: %.2f%%" % (epoch + 1, epoch_duration/60, epoch_loss, epoch_accuracy))
 
 
         train_losses.append(epoch_loss)         # append the epoch loss to overall losses
@@ -93,7 +105,7 @@ def model_training(model, loss_function, optimiser, scheduler, epochs=10):
         scheduler.step(test_accuracy)
 
     print('Finished Training')
-    return model, losses, train_accuracies, test_accuracies
+    return model, train_losses, train_accuracies, test_accuracies
 
 
 def evaluate_model(model):
@@ -122,7 +134,7 @@ def evaluate_model(model):
             test_correct += (predicted == labels).sum().item()
 
     test_acc = 100.0 * test_correct / total
-    print('Accuracy of the network on the test images: %d %%' % (test_acc))
+    print('Tested on: {}, Correct: {}, Accuracy on the test images: %.2f %%' % (total, test_correct, test_acc))
     return test_acc
 
 
@@ -159,7 +171,7 @@ def main():
                             transforms.RandomRotation(10),  # randomly rotating the image by an angle b/w -10 to 10 degrees
                             transforms.RandomHorizontalFlip(), # randomly flip an image horizontally
                             transforms.ToTensor(), # converting the image from a PIL image to a tensor
-                            # normalise using ImageNet mean and standard deviation
+                            # normalise using ImageNet mean and standard deviation (per RGB channel)
                             transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
                             ])
 
@@ -222,7 +234,7 @@ def main():
                                                                             loss_function,
                                                                             optimiser,
                                                                             learning_rate_scheduler,
-                                                                            n_epochs=10)
+                                                                            epochs=10)
 
         # plot the stats
         f, axarr = plt.subplots(2, 2, figsize=(12, 8))
@@ -311,4 +323,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-    
