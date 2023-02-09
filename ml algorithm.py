@@ -17,7 +17,6 @@ from IPython.display import display
 
 import glob
 
-
 def model_training(model, loss_function, optimiser, scheduler, epochs=10):
     """
     model_training trains the CNN model with specified parameters
@@ -34,40 +33,33 @@ def model_training(model, loss_function, optimiser, scheduler, epochs=10):
 
     model.train() # set the model to train mode
 
-    print("Len: {}".format( len(trainloader)))
-
     for epoch in range(epochs):     # run 'epochs' number of epochs
 
         # get the current time to get stats how long the training takes per epoch
         start_time = time.time()
 
-        # initialise running
+        # initialise running loss
         running_loss = 0.0
 
-        running_correct = 0.0
+        # initialise the running number of correct predictions
+        running_correct = 0
 
         print ("Starting epoch: {}".format(epoch))
+
         # iterate over the training loading object 'trainloader'
         for i, train_data in enumerate(trainloader, 0):
 
             # get the inputs (images) and labels (car make and model - from the parent folder)
             inputs, labels = train_data
-            print("Train labels: {}".format(labels))
 
             # and assign them to PyTorch device
             inputs = inputs.to(device)
             labels = labels.to(device)
 
-            # forward + backward + optimize
+            outputs = model(inputs)         # run the model on tensor images in a batch
 
-            outputs = model(inputs)         # run the model on current inputs
+            predicted = torch.max(outputs.data, 1)[1]   # get predicted indices for images in a batch
 
-            conf, predicted = torch.max(outputs.data, 1)
-
-            # print("Output data: {}, size: {}".format(outputs.data, outputs.data.size()))
-           
-            print("Predicted index: {}".format(predicted))
-            print("Confidence: {}".format(conf))
             # calculate the current loss/cost using the loss function passed as a parameter
             # labels are "folder names" within the 'trainloader' object
             loss = loss_function(outputs, labels)
@@ -76,13 +68,11 @@ def model_training(model, loss_function, optimiser, scheduler, epochs=10):
             loss.backward()         # calculate gradients
             optimiser.step()        # update parameters
 
-            # calculate the loss/accuracies later
+            # calculate the loss for epoch stats
             running_loss += loss.item()
-            # print("loss: {}, loss item: {}".format(loss, loss.item()))
-            # print("Running loss: {}".format(running_loss))
-            print("Labels=Predicted: {}".format((labels == predicted)))
+
+            # calculate the total number of correct predictions for epoch stats
             running_correct += (labels == predicted).sum().item()
-            print("Batch: {}, Running correct: {}".format(i, running_correct))
 
         epoch_duration = time.time() - start_time   # calculate the time it took for this epoch to run
 
@@ -95,9 +85,11 @@ def model_training(model, loss_function, optimiser, scheduler, epochs=10):
         train_accuracies.append(epoch_accuracy) # append epoch accuracy to overall accuracies
 
         # Now it's time to evaluate the model
-        # switch the model to eval mode to evaluate on test data
-        model.eval()
+        model.eval()    # switch the model to eval mode to evaluate on test data
+
+        # call evaluate_model() function to test the model performance on unseen data
         test_accuracy = evaluate_model(model)
+
         test_accuracies.append(test_accuracy)
 
         # re-set the model to train mode after evaluating
@@ -112,39 +104,47 @@ def evaluate_model(model):
     """
     evaluate model on testing images
     :param model: model to be evaluated
-    :return:
+    :return: the total number of correctly recognised images over the total number of images in the testing dataset
     """
-    test_correct = 0.0
-    total = 0.0
+    # initialisation for the correct number of recognised images per batch
+    test_correct = 0
+
+    # initialisation for the total number of processed images
+    total = 0
+
     with torch.no_grad():
         for i, data in enumerate(testloader, 0):
 
-            # get the inputs and labels
+            # get the inputs (images) and labels (car make and model - from the parent folder)
             inputs, labels = data
 
             # and assign them to PyTorch device
             inputs = inputs.to(device)
             labels = labels.to(device)
 
-            outputs = model(inputs)             # run the model on current inputs
+            outputs = model(inputs)             # run the model on tensor images in a batch
 
-            predicted = torch.max(outputs.data, 1)[1]
+            predicted = torch.max(outputs.data, 1)[1] # get predicted indices for all images in a batch
 
-            total += labels.size(0)
-            test_correct += (predicted == labels).sum().item()
+            total += labels.size(0)         # calculate the cumulative number of labels
+            test_correct += (predicted == labels).sum().item()  # calculate the number of correctly recognised images
 
-    test_acc = 100.0 * test_correct / total
-    print('Tested on: {}, Correct: {}, Accuracy on the test images: %.2f %%' % (total, test_correct, test_acc))
-    return test_acc
-
-
-# tie the class indices to their names
+    test_accuracy = 100.0 * test_correct / total # calculate testing accuracy
+    print('Tested on: {}, Correct: {}, Accuracy on the test images: %.2f %%'.format(total, test_correct, test_acc))
+    return test_accuracy
 
 def find_classes(dir):
-    classes = os.listdir(dir)
-    classes.sort()
+    """
+    tie the car make/model indices to their names
+    :param dir: the starting directory where 
+    :return: 
+    """
+    classes = os.listdir(dir)       # list all directories recursively starting from 'dir' as root
+    classes.sort()                  # sort the list of directories
+    
+    # create the list of sequential indices for all directories 
     class_to_idx = {classes[i]: i for i in range(len(classes))}
-    return classes, class_to_idx
+    return classes, class_to_idx    # return both the list of directories and its indices
 
 
 def main():
@@ -237,23 +237,25 @@ def main():
                                                                             epochs=10)
 
         # plot the stats
-        f, axarr = plt.subplots(2, 2, figsize=(12, 8))
-        axarr[0, 0].plot(training_losses)
-        axarr[0, 0].set_title("Training loss")
-        axarr[0, 1].plot(training_accs)
-        axarr[0, 1].set_title("Training acc")
-        axarr[1, 0].plot(test_accs)
+        f, plot_parameters = plt.subplots(2, 2, figsize=(12, 8))
+        plot_parameters[0, 0].plot(training_losses)
+        plot_parameters[0, 0].set_title("Training loss")
+        plot_parameters[0, 1].plot(training_accuracies)
+        plot_parameters[0, 1].set_title("Training accuracy")
+        plot_parameters[1, 0].plot(test_accuracies)
 
-        axarr[1, 0].set_title("Test acc")
+        plot_parameters[1, 0].set_title("Test acc")
 
         classes, c_to_idx = find_classes(dataset_dir + "train")
 
-        # test the model on random images
-        dataset_dir = "./input/dataset/car_data/car_data/"
+        # save/deploy the model into a working folder
         torch.save(car_recognition_model, "./working/model.h5")
 
     else:       # test the trained model (located in the './working' folder)
         # switch the model to evaluation mode to make dropout and batch norm work in eval mode
+        # test the model on random images
+        dataset_dir = "./input/dataset/car_data/car_data/"
+
         car_recognition_model = torch.load('./working/model.h5')
         car_recognition_model.eval()
         # car_recognition_modelcar_recognition_model.save('/kaggle/working/car_recognition_model.h5')
