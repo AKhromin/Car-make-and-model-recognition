@@ -16,30 +16,55 @@ from IPython.display import display
 
 import glob
 
-def model_training(model, loss_func, optimiser, scheduler, n_epochs=10):
+
+def model_training(model, loss_function, optimiser, scheduler, epochs=10):
+    """
+    model_training trains the CNN model with specified parameters
+    :param model: model to be trained
+    :param loss_function: loss function
+    :param optimiser: training optimiser
+    :param scheduler: learning rate scheduler
+    :param epochs: the number times the learning algorithm will work through the entire training dataset
+    :return:
+    """
+
     # initialise lists to store losses, and accuracy values for training and testing epochs
-    losses, train_accuracies, test_accuracies = [], [], []
+    train_losses, train_accuracies, test_accuracies = [], [], []
 
-    # set the model to train mode
-    model.train()
-    for epoch in range(n_epochs):
+    model.train() # set the model to train mode
 
-        # get the current time
-        current_time = time.time()
+    for epoch in range(epochs):     # run 'epochs' number of epochs
+
+        # get the current time to get stats how long the training takes per epoch
+        start_time = time.time()
+
+        # initialise running
         running_loss = 0.0
+
         running_correct = 0.0
+
+        # iterate over the training loading object 'trainloader'
         for i, data in enumerate(trainloader, 0):
-            # get the inputs and assign them to PyTorch device
+
+            # get the inputs and labels
             inputs, labels = data
-            # inputs = inputs.to(device).half() # uncomment for half precision model
+
+            # and assign them to PyTorch device
             inputs = inputs.to(device)
             labels = labels.to(device)
-            optimiser.zero_grad()
 
             # forward + backward + optimize
-            outputs = model(inputs)
-            _, predicted = torch.max(outputs.data, 1)
-            loss = loss_func(outputs, labels)
+
+            outputs = model(inputs)         # run the model on current inputs
+
+            predicted = torch.max(outputs.data, 1)[1]
+
+            # calculate the current loss/cost using the loss function passed as a parameter
+            # labels are "folder names" within the 'trainloader' object
+            loss = loss_function(outputs, labels)
+
+            # update parameters
+            optimiser.zero_grad()
             loss.backward()
             optimiser.step()
 
@@ -47,44 +72,56 @@ def model_training(model, loss_func, optimiser, scheduler, n_epochs=10):
             running_loss += loss.item()
             running_correct += (labels == predicted).sum().item()
 
-        epoch_duration = time.time() - current_time
+        epoch_duration = time.time() - start_time   # calculate the time it took for this epoch to run
+
         epoch_loss = running_loss / len(trainloader)
-        epoch_acc = 100 / 32 * running_correct / len(trainloader)
-        print("Epoch %s, duration: %d sec, loss: %.4f, accuracy: %.4f" % (epoch + 1, epoch_duration, epoch_loss, epoch_acc))
+        epoch_accuracy = 100 / 32 * running_correct / len(trainloader)
+        print("Epoch %s, Duration: %.2f minutes, Loss: %.4f, Accuracy: %.4f" % (epoch + 1, epoch_duration/60, epoch_loss, epoch_accuracy))
 
-        losses.append(epoch_loss)
-        train_accuracies.append(epoch_acc)
 
+        train_losses.append(epoch_loss)         # append the epoch loss to overall losses
+        train_accuracies.append(epoch_accuracy) # append epoch accuracy to overall accuracies
+
+        # Now it's time to evaluate the model
         # switch the model to eval mode to evaluate on test data
         model.eval()
-        test_acc = eval_model(model)
-        test_accuracies.append(test_acc)
+        test_accuracy = evaluate_model(model)
+        test_accuracies.append(test_accuracy)
 
         # re-set the model to train mode after validating
         model.train()
-        scheduler.step(test_acc)
-        current_time = time.time()
+        scheduler.step(test_accuracy)
+
     print('Finished Training')
     return model, losses, train_accuracies, test_accuracies
 
 
-def eval_model(model):
-    correct = 0.0
+def evaluate_model(model):
+    """
+    evaluate model on testing images
+    :param model: model to be evaluated
+    :return:
+    """
+    test_correct = 0.0
     total = 0.0
     with torch.no_grad():
         for i, data in enumerate(testloader, 0):
-            images, labels = data
-            # images = images.to(device).half() # uncomment for half precision model
-            images = images.to(device)
+
+            # get the inputs and labels
+            inputs, labels = data
+
+            # and assign them to PyTorch device
+            inputs = inputs.to(device)
             labels = labels.to(device)
 
-            outputs = car_recognition_model(images)
-            _, predicted = torch.max(outputs.data, 1)
+            outputs = model(inputs)             # run the model on current inputs
+
+            predicted = torch.max(outputs.data, 1)[1]
 
             total += labels.size(0)
-            correct += (predicted == labels).sum().item()
+            test_correct += (predicted == labels).sum().item()
 
-    test_acc = 100.0 * correct / total
+    test_acc = 100.0 * test_correct / total
     print('Accuracy of the network on the test images: %d %%' % (test_acc))
     return test_acc
 
